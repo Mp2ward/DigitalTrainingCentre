@@ -480,3 +480,5 @@ button.pl-tile:hover{background:var(--ground);transform:translateY(-1px)}
 .lic-form .btn{justify-self:start;margin-top:4px}
 .lic-form .fine{margin:0}
 @media(min-width:900px){.lic{grid-template-columns:1fr 1.1fr;gap:56px}.lic-form{padding:34px 32px}}
+@media(min-width:640px){.lic-cards{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.lic-cards{grid-template-columns:repeat(4,1fr)}.lic-cards .price.lic-word{font-size:1.9rem}.lic-cards .price{font-size:2.6rem}}
