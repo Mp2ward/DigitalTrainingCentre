@@ -447,20 +447,34 @@ button.pl-tile:hover{background:var(--ground);transform:translateY(-1px)}
 @media(max-width:700px) and (orientation:portrait){.mn-side .mn-hint{display:block}.mn-frame{aspect-ratio:4/3}}
 @media(min-width:980px){.mn.on{grid-template-columns:minmax(0,1fr) 330px;gap:24px}.mn:not(.on){max-width:860px}}
 
-/* Home page feature story: one large card, picture beside a solid navy panel (the logo navy, untinted). */
-.feature{display:grid;overflow:hidden;border-radius:22px;background:var(--navy);color:#fff;text-decoration:none;box-shadow:var(--sh-flat)}
-.feature-pic{overflow:hidden;min-height:0}
-.feature img{display:block;width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s ease}
-.feature:hover img{transform:scale(1.03)}
-.feature-text{background:var(--navy);padding:clamp(22px,4vw,48px);align-self:center}
-@media(min-width:900px){.feature{grid-template-columns:1fr 1.1fr;min-height:460px}.feature-pic{order:2}.feature img{aspect-ratio:auto}}
-.feature-tag{display:inline-block;margin:0 0 14px;padding:5px 12px;border-radius:999px;background:#fff;color:var(--navy);font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.feature h2{margin:0;color:#fff;font-size:clamp(1.8rem,4.4vw,3.1rem);font-weight:800;letter-spacing:-.03em;line-height:1.05}
-.feature-sum{margin:14px 0 0;max-width:34em;color:#dfe5f5;font-size:clamp(1rem,1.5vw,1.15rem)}
-.feature-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:20px 0 0;font-size:14.5px;font-weight:600;color:#c5cee6}
-.feature-go{display:inline-block;padding:11px 20px;border-radius:999px;background:#fff;color:var(--navy);font-weight:700;font-size:15.5px}
-.feature:focus-visible{outline:3px solid #3b5bdb;outline-offset:3px}
-@media (prefers-reduced-motion:reduce){.feature img{transition:none}}
+/* Home page featured tiles: product, feature and story. Solid logo navy under each picture. */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fcards{display:grid;gap:18px;margin:0;padding:0;list-style:none}
+.fcard{display:flex;flex-direction:column;height:100%;overflow:hidden;border-radius:20px;background:var(--navy);color:#fff;text-decoration:none;box-shadow:var(--sh-flat)}
+.fcard-pic{overflow:hidden;background:#000}
+.fcard img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s ease}
+.fcard:hover img{transform:scale(1.03)}
+.fcard-text{display:flex;flex-direction:column;flex:1;align-items:flex-start;padding:20px 20px 22px}
+.feature-tag{display:inline-block;margin:0 0 12px;padding:5px 12px;border-radius:999px;background:#fff;color:var(--navy);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.fcard h3{margin:0;color:#fff;font-size:clamp(1.3rem,2vw,1.55rem);font-weight:800;letter-spacing:-.025em;line-height:1.12}
+.fcard-sum{margin:10px 0 18px;color:#dfe5f5;font-size:15.5px;line-height:1.5}
+.fcard-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:auto 0 0;font-size:14px;font-weight:600;color:#c5cee6}
+.feature-go{display:inline-block;padding:10px 18px;border-radius:999px;background:#fff;color:var(--navy);font-weight:700;font-size:15px}
+.fcard:focus-visible{outline:3px solid #3b5bdb;outline-offset:3px}
+@media(min-width:760px){.fcards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Home page: licensed customers, logos moving slowly across. */
+.cust{padding:8px 0 56px;overflow:hidden}
+.cust h2{font-size:clamp(1.3rem,2.2vw,1.7rem);font-weight:800;letter-spacing:-.025em}
+.cust p{margin:6px 0 22px;color:var(--muted)}
+.cust-run{display:flex;width:max-content}
+.cust-track{display:flex;align-items:center;gap:18px;margin:0;padding:0 18px 0 0;list-style:none;animation:cust 26s linear infinite}
+.cust-track li{display:flex;align-items:center;justify-content:center;width:260px;height:120px;padding:18px 26px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--sh-flat)}
+.cust-track img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.cust-track img.sq{max-height:116px;margin:-16px 0}
+.cust-run:hover .cust-track{animation-play-state:paused}
+@keyframes cust{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.cust-track{animation:none}.fcard img{transition:none}}
 
 /* Licence page: fee cards, how we take on clients, and the enquiry form. */
 .price.lic-word{font-size:2.2rem}
