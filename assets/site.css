@@ -605,3 +605,7 @@ button.pl-tile:hover{background:var(--ground);transform:translateY(-1px)}
 @media(min-width:640px){.af-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
 @media(min-width:980px){.af-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.af{padding-bottom:56px}}
 @media (prefers-reduced-motion:reduce){.flip-in{transition:none}}
+
+/* Feature sub tabs: centred. */
+.subnav .wrap{justify-content:center}
+.subnav ul{justify-content:center;margin-left:0}
