@@ -548,3 +548,10 @@ button.pl-tile:hover{background:var(--ground);transform:translateY(-1px)}
 
 /* Buttons: squared corners, not pills. */
 .btn,.menu-btn,.mn-btn,.feature-go{border-radius:6px}
+
+/* Home page: soft grey-blue strips behind "What it does" and the feedback, so the page is not all white. */
+.sec.what,.say{background:#edf0f8}
+.sec.what{margin-top:34px;padding-top:56px;padding-bottom:60px}
+.say{padding:56px 0 52px;margin-bottom:64px}
+.cust{padding-bottom:0}
+@media(min-width:980px){.sec.what{padding-top:68px;padding-bottom:72px}}
