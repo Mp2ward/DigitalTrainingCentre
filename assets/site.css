@@ -447,12 +447,13 @@ button.pl-tile:hover{background:var(--ground);transform:translateY(-1px)}
 @media(max-width:700px) and (orientation:portrait){.mn-side .mn-hint{display:block}.mn-frame{aspect-ratio:4/3}}
 @media(min-width:980px){.mn.on{grid-template-columns:minmax(0,1fr) 330px;gap:24px}.mn:not(.on){max-width:860px}}
 
-/* Home page feature story: one large card, picture with the headline over it. */
-.feature{position:relative;display:block;overflow:hidden;border-radius:22px;background:var(--navy);color:#fff;text-decoration:none;box-shadow:var(--sh-flat);min-height:min(74vh,560px)}
-.feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+/* Home page feature story: one large card, picture beside a solid navy panel (the logo navy, untinted). */
+.feature{display:grid;overflow:hidden;border-radius:22px;background:var(--navy);color:#fff;text-decoration:none;box-shadow:var(--sh-flat)}
+.feature-pic{overflow:hidden;min-height:0}
+.feature img{display:block;width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s ease}
 .feature:hover img{transform:scale(1.03)}
-.feature::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,27,76,.05) 20%,rgba(13,27,76,.78) 62%,rgba(13,27,76,.96))}
-.feature-text{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:clamp(20px,4vw,44px);max-width:760px}
+.feature-text{background:var(--navy);padding:clamp(22px,4vw,48px);align-self:center}
+@media(min-width:900px){.feature{grid-template-columns:1fr 1.1fr;min-height:460px}.feature-pic{order:2}.feature img{aspect-ratio:auto}}
 .feature-tag{display:inline-block;margin:0 0 14px;padding:5px 12px;border-radius:999px;background:#fff;color:var(--navy);font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .feature h2{margin:0;color:#fff;font-size:clamp(1.8rem,4.4vw,3.1rem);font-weight:800;letter-spacing:-.03em;line-height:1.05}
 .feature-sum{margin:14px 0 0;max-width:34em;color:#dfe5f5;font-size:clamp(1rem,1.5vw,1.15rem)}
