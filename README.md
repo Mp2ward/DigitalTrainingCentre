@@ -10,7 +10,7 @@ There is nothing to install and nothing to build.
 - `sales.html`, `people.html`, `delivery.html`, `reporting.html`,
   `simulated-patient.html`, `e-learning.html` and `integrations.html` are the
   pages for each area. They are reached from Features.
-- `prices.html` is the Prices page.
+- `licence.html` is the Licence page (`prices.html` only sends old links there).
 - `story.html` is the Story page. It holds the piece about the live quiz.
 - `404.html` is shown when someone opens an address that does not exist.
 - `assets/site.css` is the design. `assets/site.js` runs the phone menu, the
@@ -59,7 +59,7 @@ press **Commit changes**. The live site updates in a minute or two.
 
 The header, the footer and the "Book a demo" panel are repeated in every page.
 If you change one of them, change it in every `.html` file. The menu has four
-items: Home, Features, Prices and Story. The seven area pages also have a second
+items: Home, Features, Licence and Story. The seven area pages also have a second
 row that lists the areas. The email address
 appears twice in each page.
 

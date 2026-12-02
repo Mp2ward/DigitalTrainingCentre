@@ -39,6 +39,7 @@
       if (btn && btn.getAttribute('aria-expanded') === 'true') { setMenu(false); btn.focus(); }
     });
 
+    enquiry();
     pick();
     sounds();
     planner();
@@ -46,6 +47,21 @@
     motion();
   }
 
+
+  // Licence enquiry: there is no server behind this website, so the form writes an email for the visitor to send.
+  function enquiry() {
+    var f = d.querySelector('[data-enquiry]');
+    if (!f) { return; }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var lines = [];
+      f.querySelectorAll('input,textarea').forEach(function (i) { if (i.value.trim()) { lines.push(i.name + ': ' + i.value.trim()); } });
+      location.href = 'mailto:info@sector3group.co.uk?subject=' + encodeURIComponent('Licence enquiry: ' + f.elements.Organisation.value.trim()) +
+        '&body=' + encodeURIComponent(lines.join('\n\n'));
+      var n = f.querySelector('[data-enquiry-note]');
+      n.textContent = 'Your email app should now be open with your answers. Press send there. If nothing opened, email info@sector3group.co.uk.';
+    });
+  }
 
   // Home page "What it does": the seven tiles are plain links in the page. Here they become buttons that choose
   // which area the preview shows. All seven previews share one grid cell, so the section never changes height.

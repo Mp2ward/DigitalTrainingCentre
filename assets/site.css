@@ -461,3 +461,22 @@ button.pl-tile:hover{background:var(--ground);transform:translateY(-1px)}
 .feature-go{display:inline-block;padding:11px 20px;border-radius:999px;background:#fff;color:var(--navy);font-weight:700;font-size:15.5px}
 .feature:focus-visible{outline:3px solid #3b5bdb;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.feature img{transition:none}}
+
+/* Licence page: fee cards, how we take on clients, and the enquiry form. */
+.price.lic-word{font-size:2.2rem}
+.lic{display:grid;gap:28px;align-items:start}
+.lic-text h2,.lic-form h2{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;letter-spacing:-.03em}
+.lic-text p{margin:14px 0 0;max-width:30em}
+.lic-list{margin:10px 0 0;padding:0;list-style:none;max-width:30em}
+.lic-list li{padding:10px 0;border-top:1px solid var(--line);font-weight:600;color:var(--navy)}
+.lic-list li:last-child{border-bottom:1px solid var(--line)}
+.lic-form{border:1.5px solid #c5cbdc;border-radius:22px;padding:26px 22px;background:#fff;box-shadow:var(--sh-flat);display:grid;gap:14px}
+.lic-sub{margin:-6px 0 4px;color:var(--muted)}
+.lic-form label{display:block;font-size:15px;font-weight:600;color:var(--navy)}
+.lic-form label span{font-weight:400;color:var(--muted)}
+.lic-form input,.lic-form textarea{display:block;margin-top:6px;width:100%;min-height:48px;padding:11px 14px;border:1.5px solid #c5cbdc;border-radius:12px;background:#fff;color:var(--ink);font:400 16px/1.4 var(--font)}
+.lic-form textarea{resize:vertical}
+.lic-form input:focus,.lic-form textarea:focus{outline:3px solid #c9d2ee;border-color:var(--navy)}
+.lic-form .btn{justify-self:start;margin-top:4px}
+.lic-form .fine{margin:0}
+@media(min-width:900px){.lic{grid-template-columns:1fr 1.1fr;gap:56px}.lic-form{padding:34px 32px}}
