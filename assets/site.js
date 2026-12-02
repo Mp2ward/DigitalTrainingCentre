@@ -40,6 +40,7 @@
     });
 
     enquiry();
+    enquire();
     pick();
     sounds();
     planner();
@@ -61,6 +62,19 @@
       var n = f.querySelector('[data-enquiry-note]');
       n.textContent = 'Your email app should now be open with your answers. Press send there. If nothing opened, email info@sector3group.co.uk.';
     });
+  }
+
+  // A round "Enquire" button fixed to the bottom right of every page. It goes to the enquiry form on the
+  // Licence page, which has the form itself so shows no button.
+  function enquire() {
+    var form = d.querySelector('.lic-form');
+    if (form) {
+      if (location.hash === '#enquiry') { setTimeout(function () { form.scrollIntoView({ block: 'start' }); }, 60); }
+      return;
+    }
+    var a = d.createElement('a');
+    a.className = 'fab'; a.href = 'licence.html#enquiry'; a.textContent = 'Enquire';
+    d.body.appendChild(a);
   }
 
   // Home page "What it does": the seven tiles are plain links in the page. Here they become buttons that choose

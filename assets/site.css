@@ -447,21 +447,39 @@ button.pl-tile:hover{background:var(--ground);transform:translateY(-1px)}
 @media(max-width:700px) and (orientation:portrait){.mn-side .mn-hint{display:block}.mn-frame{aspect-ratio:4/3}}
 @media(min-width:980px){.mn.on{grid-template-columns:minmax(0,1fr) 330px;gap:24px}.mn:not(.on){max-width:860px}}
 
-/* Home page featured tiles: product, feature and story. Solid logo navy under each picture. */
+/* Home page featured tiles: four small square tiles. Picture on top, solid logo navy underneath. */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.fcards{display:grid;gap:18px;margin:0;padding:0;list-style:none}
-.fcard{display:flex;flex-direction:column;height:100%;overflow:hidden;border-radius:20px;background:var(--navy);color:#fff;text-decoration:none;box-shadow:var(--sh-flat)}
-.fcard-pic{overflow:hidden;background:#000}
-.fcard img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s ease}
-.fcard:hover img{transform:scale(1.03)}
-.fcard-text{display:flex;flex-direction:column;flex:1;align-items:flex-start;padding:20px 20px 22px}
-.feature-tag{display:inline-block;margin:0 0 12px;padding:5px 12px;border-radius:999px;background:#fff;color:var(--navy);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.fcard h3{margin:0;color:#fff;font-size:clamp(1.3rem,2vw,1.55rem);font-weight:800;letter-spacing:-.025em;line-height:1.12}
-.fcard-sum{margin:10px 0 18px;color:#dfe5f5;font-size:15.5px;line-height:1.5}
-.fcard-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:auto 0 0;font-size:14px;font-weight:600;color:#c5cee6}
-.feature-go{display:inline-block;padding:10px 18px;border-radius:999px;background:#fff;color:var(--navy);font-weight:700;font-size:15px}
+.fcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.fcard{display:flex;flex-direction:column;aspect-ratio:1/1;overflow:hidden;border-radius:18px;background:var(--navy);color:#fff;text-decoration:none;box-shadow:var(--sh-flat)}
+.fcard-pic{flex:1 1 0;min-height:0;overflow:hidden;background:#000}
+.fcard img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.fcard:hover img{transform:scale(1.04)}
+.fcard-text{flex:none;padding:10px 12px 12px}
+.feature-tag{display:inline-block;margin:0 0 6px;padding:3px 8px;border-radius:999px;background:#fff;color:var(--navy);font-size:9.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.fcard h3{margin:0;color:#fff;font-size:1rem;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.fcard-sum{margin:3px 0 0;color:#cfd7ee;font-size:12.5px;line-height:1.3}
 .fcard:focus-visible{outline:3px solid #3b5bdb;outline-offset:3px}
-@media(min-width:760px){.fcards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:560px){.fcards{gap:16px}.fcard-text{padding:14px 16px 16px}.feature-tag{font-size:11px;padding:4px 10px}.fcard h3{font-size:1.2rem}.fcard-sum{font-size:14px}}
+@media(min-width:900px){.fcards{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+
+/* Home page: feedback from trainers, cards moving slowly across. */
+.say{padding:0 0 64px;overflow:hidden}
+.say h2{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;letter-spacing:-.03em}
+.say .wrap p{margin:8px 0 24px;color:var(--muted)}
+.say-run{display:flex;width:max-content}
+.say-track{display:flex;align-items:stretch;gap:16px;margin:0;padding:4px 16px 12px 0;list-style:none;animation:cust 70s linear infinite}
+.say-track li{display:flex;width:min(78vw,340px)}
+.say blockquote{display:flex;flex-direction:column;width:100%;margin:0;padding:22px 22px 20px;border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:18px;background:#fff;box-shadow:var(--sh-flat)}
+.say blockquote p{margin:0 0 18px;font-size:1.05rem;line-height:1.45;color:var(--ink)}
+.say blockquote footer{margin-top:auto;padding:0;background:none;font-size:14px;color:var(--muted)}
+.say blockquote b{display:block;color:var(--navy);font-size:15.5px}
+.say-run:hover .say-track{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.say-track{animation:none}.say-run{width:auto;overflow-x:auto}.say-track[aria-hidden]{display:none}}
+
+/* Soundboard clips on the simulated patient page. */
+.clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.clips video{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#000;border:1px solid #cfd5e3}
+@media(min-width:700px){.clips{gap:22px;max-width:900px}}
 
 /* Home page: licensed customers, logos moving slowly across. */
 .cust{padding:8px 0 56px;overflow:hidden}
@@ -496,3 +514,14 @@ button.pl-tile:hover{background:var(--ground);transform:translateY(-1px)}
 @media(min-width:900px){.lic{grid-template-columns:1fr 1.1fr;gap:56px}.lic-form{padding:34px 32px}}
 @media(min-width:640px){.lic-cards{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1100px){.lic-cards{grid-template-columns:repeat(4,1fr)}.lic-cards .price.lic-word{font-size:1.9rem}.lic-cards .price{font-size:2.6rem}}
+.lic-embed{display:block;padding:10px}
+.lic-embed iframe{display:block;width:100%;border:0}
+@media(min-width:900px){.lic-embed{padding:14px}}
+
+/* Round Enquire button, fixed to the bottom right of every page. */
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;background:var(--navy);color:#fff;font:700 15.5px/1 var(--font);text-decoration:none;border:2px solid #fff;box-shadow:0 8px 22px rgba(13,27,76,.35)}
+.fab:hover{background:#16286a}
+.fab:focus-visible{outline:3px solid #3b5bdb;outline-offset:3px}
+.lic-form{scroll-margin-top:90px}
+footer{padding-bottom:110px}
+@media print{.fab{display:none}}
