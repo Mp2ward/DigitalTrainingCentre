@@ -525,3 +525,16 @@ button.pl-tile:hover{background:var(--ground);transform:translateY(-1px)}
 .lic-form{scroll-margin-top:90px}
 footer{padding-bottom:110px}
 @media print{.fab{display:none}}
+
+/* Home page: supporting name in the customer strip, and the closing call to action (white, centred). */
+.cust{padding:26px 0 30px}
+.cust-track li.cust-name{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;width:300px}
+.cust-name span{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cust-name b{font-size:1.25rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;color:var(--navy)}
+.end{padding:8px 0 76px;text-align:center}
+.end h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:800;letter-spacing:-.03em}
+.end p{margin:12px auto 24px;max-width:30em}
+.end .btns{justify-content:center}
+.cust{padding:26px 0 8px}
+.sec.what{padding-top:52px;padding-bottom:36px}
+@media(min-width:980px){.sec.what{padding-top:60px}}
