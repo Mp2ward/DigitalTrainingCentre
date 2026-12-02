@@ -70,6 +70,13 @@
     var s = d.createElement('script');
     s.async = true; s.src = 'https://digitaltrainingcentre.app/enquiry-embed.js';
     d.body.appendChild(s);
+    // If the platform's script can't be reached, still show the button: it goes to the Licence page.
+    setTimeout(function () {
+      if (d.querySelector('button.fab')) { return; }
+      var a = d.createElement('a');
+      a.className = 'fab'; a.href = 'licence.html#enquiry'; a.textContent = 'Enquire';
+      d.body.appendChild(a);
+    }, 4000);
   }
 
   // Home page "What it does": the seven tiles are plain links in the page. Here they become buttons that choose
