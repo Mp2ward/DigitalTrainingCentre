@@ -32,6 +32,7 @@
     });
 
     enquire();
+    below();
     pick();
     sounds();
     planner();
@@ -59,6 +60,20 @@
     var s = d.createElement('script');
     s.async = true; s.src = 'https://digitaltrainingcentre.app/enquiry-embed.js';
     d.body.appendChild(s);
+  }
+
+  // The fade along the bottom of the window: shown while there is more page below, gone at the end.
+  function below() {
+    var f = d.createElement('div');
+    f.className = 'more-below'; f.setAttribute('aria-hidden', 'true');
+    d.body.appendChild(f);
+    function set() {
+      var e = d.documentElement;
+      f.classList.toggle('end', e.scrollHeight - (window.scrollY + window.innerHeight) < 140);
+    }
+    window.addEventListener('scroll', set, { passive: true });
+    window.addEventListener('resize', set);
+    set();
   }
 
   // Home page "What it does": the seven tiles are plain links in the page. Here they become buttons that choose

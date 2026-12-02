@@ -555,3 +555,29 @@ button.pl-tile:hover{background:var(--ground);transform:translateY(-1px)}
 .say{padding:56px 0 52px;margin-bottom:64px}
 .cust{padding-bottom:0}
 @media(min-width:980px){.sec.what{padding-top:68px;padding-bottom:72px}}
+
+/* Home page: customers sit closer under the top section, with a smaller headline so they show on the first screen. */
+.hero{padding-bottom:10px}
+.cust{padding-top:16px}
+.cust h2{font-size:1.15rem}
+.cust p{margin:2px 0 14px;font-size:15px}
+.cust-track li{height:92px}
+.cust-track img.sq{max-height:92px;margin:-12px 0}
+@media(min-width:980px){.hero{padding:40px 0 14px}.hero h1{font-size:clamp(2.75rem,6.2vw,4.9rem)}.hero-grid{margin-top:28px}}
+
+/* A soft fade along the bottom of the window while there is more page below. It goes when the end is reached. */
+.more-below{position:fixed;left:0;right:0;bottom:0;height:96px;z-index:30;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.92));-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);-webkit-mask-image:linear-gradient(180deg,transparent,#000 70%);mask-image:linear-gradient(180deg,transparent,#000 70%);transition:opacity .3s ease}
+.more-below.end{opacity:0}
+@media print{.more-below{display:none}}
+@media(min-width:760px){.hero .stage.scene{padding-top:64px}}
+@media(min-width:980px){.hero{padding-top:30px}.hero h1{font-size:clamp(2.6rem,5.6vw,4.6rem)}.hero-grid{margin-top:22px}}
+.more-below{height:76px}
+
+/* Licensed customers: three tiles in a row, standing still. */
+.cust-row .cust-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0;animation:none}
+.cust-row .cust-track li,.cust-row .cust-track li.cust-name{width:auto;height:84px;padding:12px 14px}
+.cust-row .cust-name b{font-size:clamp(.82rem,2.6vw,1.25rem)}
+.cust-row .cust-name span{font-size:clamp(9px,1.8vw,12px)}
+.cust-row .cust-track img.sq{max-height:84px;margin:-10px 0}
+@media(min-width:700px){.cust-row .cust-track{gap:18px;max-width:900px}.cust-row .cust-track li,.cust-row .cust-track li.cust-name{height:96px;padding:18px 24px}}
+.cust-row{padding-bottom:18px}
