@@ -19,6 +19,10 @@
     var panel = d.getElementById('demo');
     var last = null;
     function openPanel(e) {
+      // The enquiry form: in the page on Licence, otherwise the pop-up behind the round Enquire button.
+      var inPage = d.querySelector('.lic-form'), fab = d.querySelector('button.fab');
+      if (inPage) { inPage.scrollIntoView({ block: 'start' }); return; }
+      if (fab) { fab.click(); return; }
       last = e.currentTarget;
       if (panel.showModal) { panel.showModal(); } else { panel.setAttribute('open', ''); }
     }
@@ -39,7 +43,6 @@
       if (btn && btn.getAttribute('aria-expanded') === 'true') { setMenu(false); btn.focus(); }
     });
 
-    enquiry();
     enquire();
     pick();
     sounds();
@@ -49,32 +52,24 @@
   }
 
 
-  // Licence enquiry: there is no server behind this website, so the form writes an email for the visitor to send.
-  function enquiry() {
-    var f = d.querySelector('[data-enquiry]');
-    if (!f) { return; }
-    f.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var lines = [];
-      f.querySelectorAll('input,textarea').forEach(function (i) { if (i.value.trim()) { lines.push(i.name + ': ' + i.value.trim()); } });
-      location.href = 'mailto:info@sector3group.co.uk?subject=' + encodeURIComponent('Licence enquiry: ' + f.elements.Organisation.value.trim()) +
-        '&body=' + encodeURIComponent(lines.join('\n\n'));
-      var n = f.querySelector('[data-enquiry-note]');
-      n.textContent = 'Your email app should now be open with your answers. Press send there. If nothing opened, email info@sector3group.co.uk.';
-    });
-  }
-
-  // A round "Enquire" button fixed to the bottom right of every page. It goes to the enquiry form on the
-  // Licence page, which has the form itself so shows no button.
+  // A round "Enquire" button fixed to the bottom right of every page. It opens the platform's own enquiry
+  // form in a pop-up (the platform's enquiry-embed.js makes the button and the pop-up). The Licence page has
+  // the form in the page itself, so shows no button. FORM is the public key in the form's link, not a secret.
+  var FORM = 'b412e83882a554de564fa7e4296cf787f9bbef718f5e9d5f';
   function enquire() {
     var form = d.querySelector('.lic-form');
     if (form) {
       if (location.hash === '#enquiry') { setTimeout(function () { form.scrollIntoView({ block: 'start' }); }, 60); }
       return;
     }
-    var a = d.createElement('a');
-    a.className = 'fab'; a.href = 'licence.html#enquiry'; a.textContent = 'Enquire';
-    d.body.appendChild(a);
+    var place = d.createElement('div');
+    place.setAttribute('data-dtc-enquiry', FORM);
+    place.setAttribute('data-button', 'Enquire');
+    place.setAttribute('data-button-class', 'fab');
+    d.body.appendChild(place);
+    var s = d.createElement('script');
+    s.async = true; s.src = 'https://digitaltrainingcentre.app/enquiry-embed.js';
+    d.body.appendChild(s);
   }
 
   // Home page "What it does": the seven tiles are plain links in the page. Here they become buttons that choose
