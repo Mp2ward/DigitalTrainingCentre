@@ -33,6 +33,10 @@
 
     enquire();
     below();
+    // The feature tabs stay in view under the top bar: tell the page how tall the top bar is.
+    var bar = d.querySelector('.hdr');
+    function barH() { if (bar) { d.documentElement.style.setProperty('--hdr-h', bar.offsetHeight + 'px'); } }
+    barH(); window.addEventListener('resize', barH);
     d.querySelectorAll('.flip').forEach(function (b) {
       b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });
     });

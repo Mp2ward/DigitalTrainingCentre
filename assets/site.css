@@ -609,3 +609,20 @@ button.pl-tile:hover{background:var(--ground);transform:translateY(-1px)}
 /* Feature sub tabs: centred. */
 .subnav .wrap{justify-content:center}
 .subnav ul{justify-content:center;margin-left:0}
+
+/* Feature tabs keep the same width whichever one is chosen, so the row never shifts. */
+.subnav a,.subnav a[aria-current]{font-weight:600}
+.subnav a[aria-current]{color:var(--navy)}
+.subnav a:not([aria-current]){color:#4a5578}
+
+/* Feature tabs stay fixed under the top bar while the page scrolls. */
+.subnav{position:sticky;top:var(--hdr-h,64px);z-index:19}
+.feat,.af,.block,.head,[id]{scroll-margin-top:calc(var(--hdr-h,64px) + 110px)}
+@media(max-width:759px){.subnav a{font-size:13.5px;padding:0 7px;min-height:38px}.subnav ul{padding:2px 0}}
+
+/* Soft strips on the inner pages, to match the home page: behind each page heading and every other section. */
+.head{background:#edf0f8;padding:44px 0 40px;margin-bottom:48px}
+main > .block + .block{background:#edf0f8;padding-top:60px;padding-bottom:64px}
+.af{padding:38px 0 42px}
+.af:nth-of-type(odd){background:#edf0f8}
+.head + .af{padding-top:0}
