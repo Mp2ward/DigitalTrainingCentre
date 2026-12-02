@@ -16,30 +16,18 @@
       });
     }
 
-    var panel = d.getElementById('demo');
-    var last = null;
-    function openPanel(e) {
-      // The enquiry form: in the page on Licence, otherwise the pop-up behind the round Enquire button.
-      var inPage = d.querySelector('.lic-form'), fab = d.querySelector('button.fab');
-      if (inPage) { inPage.scrollIntoView({ block: 'start' }); return; }
-      if (fab) { fab.click(); return; }
-      last = e.currentTarget;
-      if (panel.showModal) { panel.showModal(); } else { panel.setAttribute('open', ''); }
-    }
-    function closePanel() {
-      if (panel.close) { panel.close(); } else { panel.removeAttribute('open'); }
-      if (last) { last.focus(); }
-    }
-    if (panel) {
-      d.querySelectorAll('[data-demo]').forEach(function (b) { b.addEventListener('click', openPanel); });
-      panel.addEventListener('click', function (e) {
-        if (e.target === panel || e.target.hasAttribute('data-close')) { closePanel(); }
+    // "Book a demo" opens the enquiry form: in the page on Licence, otherwise in a pop-up. If the pop-up isn't there yet, it goes to the form on the Licence page.
+    d.querySelectorAll('[data-demo]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var inPage = d.querySelector('.lic-form'), fab = d.querySelector('button.enq-open');
+        if (inPage) { inPage.scrollIntoView({ block: 'start' }); }
+        else if (fab) { fab.click(); }
+        else { location.href = 'licence.html#enquiry'; }
       });
-    }
+    });
 
     d.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') { return; }
-      if (panel && panel.hasAttribute('open')) { closePanel(); return; }
       if (btn && btn.getAttribute('aria-expanded') === 'true') { setMenu(false); btn.focus(); }
     });
 
@@ -52,9 +40,9 @@
   }
 
 
-  // A round "Enquire" button fixed to the bottom right of every page. It opens the platform's own enquiry
-  // form in a pop-up (the platform's enquiry-embed.js makes the button and the pop-up). The Licence page has
-  // the form in the page itself, so shows no button. FORM is the public key in the form's link, not a secret.
+  // The platform's own enquiry form, opened in a pop-up by "Book a demo". The platform's enquiry-embed.js
+  // makes the pop-up from a button; that button is kept hidden and pressed for the visitor. The Licence page
+  // has the form in the page itself. FORM is the public key in the form's link, not a secret.
   var FORM = 'b412e83882a554de564fa7e4296cf787f9bbef718f5e9d5f';
   function enquire() {
     var form = d.querySelector('.lic-form');
@@ -63,20 +51,14 @@
       return;
     }
     var place = d.createElement('div');
+    place.hidden = true;
     place.setAttribute('data-dtc-enquiry', FORM);
     place.setAttribute('data-button', 'Enquire');
-    place.setAttribute('data-button-class', 'fab');
+    place.setAttribute('data-button-class', 'enq-open');
     d.body.appendChild(place);
     var s = d.createElement('script');
     s.async = true; s.src = 'https://digitaltrainingcentre.app/enquiry-embed.js';
     d.body.appendChild(s);
-    // If the platform's script can't be reached, still show the button: it goes to the Licence page.
-    setTimeout(function () {
-      if (d.querySelector('button.fab')) { return; }
-      var a = d.createElement('a');
-      a.className = 'fab'; a.href = 'licence.html#enquiry'; a.textContent = 'Enquire';
-      d.body.appendChild(a);
-    }, 4000);
   }
 
   // Home page "What it does": the seven tiles are plain links in the page. Here they become buttons that choose
