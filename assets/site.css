@@ -532,3 +532,10 @@ button.pl-tile:hover{background:var(--ground);transform:translateY(-1px)}
 .cust{padding:26px 0 8px}
 .sec.what{padding-top:52px;padding-bottom:36px}
 @media(min-width:980px){.sec.what{padding-top:60px}}
+
+/* Features page: a navy rule between one area and the next. */
+.feat{padding-bottom:52px}
+.feat + .feat:not(.dark):not(.last) > .wrap{border-top:2px solid var(--navy);padding-top:52px}
+.feat.dark + .feat > .wrap{border-top:0;padding-top:0}
+.feat.dark{margin-bottom:52px}
+@media(min-width:980px){.feat{padding-bottom:76px}.feat + .feat:not(.dark):not(.last) > .wrap{padding-top:76px}.feat.dark + .feat > .wrap{padding-top:0}.feat.dark{margin-bottom:76px}}

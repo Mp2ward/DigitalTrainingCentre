@@ -120,7 +120,7 @@
   function monitor() {
     var PATIENTS = [['normal', 'Normal adult'], ['sepsis', 'Sepsis'], ['hypovolaemia', 'Blood loss (shock)'], ['anaphylaxis', 'Anaphylaxis'], ['asthma', 'Severe asthma'],
       ['opioid', 'Opioid overdose'], ['stemi', 'Heart attack (anterior STEMI)'], ['af', 'Fast AF'], ['vf', 'VF arrest']];
-    var SKINS = [['classic', 'Classic'], ['tiles', 'Tiles'], ['touch', 'Touch'], ['rescue', 'Rescue'], ['s3', 'Sector 3'], ['clear', 'Sector 3 Clear']];
+    var SKINS = [['classic', 'Classic'], ['tiles', 'Tiles'], ['touch', 'Touch'], ['rescue', 'Rescue'], ['s3', 'Navy'], ['clear', 'Clear']];
     // The platform only lets this website show the monitor in a frame.
     var home = /(^|\.)digitaltrainingcentre\.com$/.test(location.hostname);
     d.querySelectorAll('[data-monitor]').forEach(function (box, k) {
@@ -151,13 +151,6 @@
       sidePanel.className = 'mn-side'; sidePanel.innerHTML = h;
       box.appendChild(sidePanel);
       box.classList.add('on');
-      box.classList.add('shut');
-      var head = box.querySelector('.pl-head');
-      head.addEventListener('click', function () {
-        var shut = box.classList.toggle('shut');
-        head.setAttribute('aria-expanded', shut ? 'false' : 'true');
-        head.querySelector('.pl-open').textContent = shut ? 'Open the day' : 'Close';
-      });
       var tab = sidePanel.querySelector('[data-tab]');
       tab.href = url();
 
