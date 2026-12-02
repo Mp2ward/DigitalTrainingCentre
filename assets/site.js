@@ -1,4 +1,4 @@
-/* Digital Training Centre website: mobile menu, the "Book a demo" panel and a little motion. No libraries. */
+/* Digital Training Centre website: mobile menu, the "Book a demo" panel, the home page tile chooser, the soundboard and day planner samples, the patient monitor frame, and a little motion. No libraries. */
 (function () {
   var d = document;
   d.documentElement.classList.add('js');
@@ -39,10 +39,150 @@
       if (btn && btn.getAttribute('aria-expanded') === 'true') { setMenu(false); btn.focus(); }
     });
 
+    pick();
     sounds();
+    planner();
+    monitor();
     motion();
   }
 
+
+  // Home page "What it does": the seven tiles are plain links in the page. Here they become buttons that choose
+  // which area the preview shows. All seven previews share one grid cell, so the section never changes height.
+  // A screenshot is only fetched when its tile is picked (or about to be).
+  function pick() {
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var side = window.matchMedia ? window.matchMedia('(min-width:980px)') : { matches: true };
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    d.querySelectorAll('[data-pick]').forEach(function (box, k) {
+      var links = [].slice.call(box.querySelectorAll('a.tile'));
+      var list = box.querySelector('.tiles');
+      if (!links.length || !list) { return; }
+      var pv = d.createElement('section'), h = '', btns = [];
+      pv.className = 'pv'; pv.id = 'pv-' + k; pv.setAttribute('aria-label', 'Preview');
+      links.forEach(function (a, i) {
+        var name = a.querySelector('b').textContent, names = a.getAttribute('data-names');
+        h += '<div class="pv-one" id="pv-' + k + '-' + i + '">';
+        if (names) {
+          h += '<ul class="pv-shot pv-names" aria-label="Connections">' + names.split('|').map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>';
+        } else {
+          h += '<figure class="pv-shot"><img width="1600" height="1000" decoding="async" data-src="' + esc(a.getAttribute('data-img')) + '" alt="' + esc(a.getAttribute('data-alt') || '') + '"></figure>';
+        }
+        h += '<div class="pv-text"><h3>' + esc(a.getAttribute('data-head')) + '</h3><p>' + esc(a.getAttribute('data-say')) + '</p>' +
+          '<a class="btn small" href="' + esc(a.getAttribute('href')) + '">See ' + esc(name) + '</a></div></div>';
+        var b = d.createElement('button');
+        b.type = 'button'; b.className = a.className; b.innerHTML = a.innerHTML;
+        b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-controls', pv.id);
+        a.parentNode.setAttribute('role', 'presentation');
+        a.parentNode.replaceChild(b, a);
+        btns.push(b);
+      });
+      pv.innerHTML = h;
+      list.setAttribute('role', 'group'); list.setAttribute('aria-label', 'Areas of the system');
+      box.appendChild(pv);
+      var ones = [].slice.call(pv.children);
+      function load(i) { var img = ones[i].querySelector('img[data-src]'); if (img) { img.src = img.getAttribute('data-src'); img.removeAttribute('data-src'); } }
+      function choose(i, tapped) {
+        load(i);
+        btns.forEach(function (b, n) { b.setAttribute('aria-pressed', n === i ? 'true' : 'false'); });
+        ones.forEach(function (o, n) { o.classList.toggle('on', n === i); });
+        if (tapped && !side.matches) { pv.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); }
+      }
+      btns.forEach(function (b, i) {
+        b.addEventListener('click', function () { choose(i, true); });
+        b.addEventListener('pointerenter', function () { load(i); });
+        b.addEventListener('focus', function () { load(i); });
+        b.addEventListener('keydown', function (e) {
+          var step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+          if (step) { e.preventDefault(); btns[(i + step + btns.length) % btns.length].focus(); }
+        });
+      });
+      choose(0, false);
+    });
+  }
+
+  // The patient monitor from the platform, shown in a frame. Nothing is fetched from the platform until the
+  // visitor presses Start (or picks a patient). The patients and screen styles are the platform's own names.
+  function monitor() {
+    var PATIENTS = [['normal', 'Normal adult'], ['sepsis', 'Sepsis'], ['hypovolaemia', 'Blood loss (shock)'], ['anaphylaxis', 'Anaphylaxis'], ['asthma', 'Severe asthma'],
+      ['opioid', 'Opioid overdose'], ['stemi', 'Heart attack (anterior STEMI)'], ['af', 'Fast AF'], ['vf', 'VF arrest']];
+    var SKINS = [['classic', 'Classic'], ['tiles', 'Tiles'], ['touch', 'Touch'], ['rescue', 'Rescue'], ['s3', 'Sector 3'], ['clear', 'Sector 3 Clear']];
+    // The platform only lets this website show the monitor in a frame.
+    var home = /(^|\.)digitaltrainingcentre\.com$/.test(location.hostname);
+    d.querySelectorAll('[data-monitor]').forEach(function (box, k) {
+      var frame = box.querySelector('.mn-frame'), base = box.getAttribute('data-url');
+      if (!frame || !base) { return; }
+      var patient = 'normal', skin = 'classic', started = false, timer = 0, ifr = null;
+      var goFull = frame.requestFullscreen || frame.webkitRequestFullscreen;
+      var canFull = !!goFull && (d.fullscreenEnabled || d.webkitFullscreenEnabled);
+      function url() { return base + '?patient=' + patient + '&skin=' + skin; }
+
+      var plain = frame.querySelector('a');
+      var go = d.createElement('button');
+      go.type = 'button'; go.className = 'btn mn-go'; go.textContent = 'Start the monitor';
+      if (plain) { frame.replaceChild(go, plain); } else { frame.appendChild(go); }
+      var msg = d.createElement('div');
+      msg.className = 'mn-msg'; msg.setAttribute('role', 'status'); msg.hidden = true;
+      frame.appendChild(msg);
+
+      var sid = 'mn-skin-' + k;
+      var h = '<p class="mn-cap" id="mn-pt-' + k + '">Choose a patient</p><div class="mn-pts" role="group" aria-labelledby="mn-pt-' + k + '">';
+      PATIENTS.forEach(function (p) { h += '<button type="button" class="mn-btn" aria-pressed="' + (p[0] === patient ? 'true' : 'false') + '" data-p="' + p[0] + '">' + p[1] + '</button>'; });
+      h += '</div><label class="mn-cap" for="' + sid + '">Screen style</label><select class="mn-sel" id="' + sid + '">';
+      SKINS.forEach(function (s) { h += '<option value="' + s[0] + '">' + s[1] + '</option>'; });
+      h += '</select><div class="mn-acts">' + (canFull ? '<button type="button" class="mn-btn" data-full>Full screen</button>' : '') +
+        '<a class="mn-link" data-tab target="_blank" rel="noopener">Open in a new tab</a></div>' +
+        '<p class="mn-hint">' + (canFull ? 'Turn your phone sideways or use full screen.' : 'Turn your phone sideways.') + '</p>';
+      var sidePanel = d.createElement('div');
+      sidePanel.className = 'mn-side'; sidePanel.innerHTML = h;
+      box.appendChild(sidePanel);
+      box.classList.add('on');
+      var tab = sidePanel.querySelector('[data-tab]');
+      tab.href = url();
+
+      function fail() {
+        msg.innerHTML = '<b>The monitor did not load in this page.</b><a class="btn small" target="_blank" rel="noopener" href="' + url() + '">Open in a new tab</a>';
+        msg.hidden = false;
+      }
+      // A fresh frame each time, so the browser's Back button is left alone.
+      function run() {
+        var ok = false;
+        started = true;
+        clearTimeout(timer);
+        msg.hidden = true;
+        frame.classList.add('live');
+        if (ifr) { frame.removeChild(ifr); }
+        ifr = d.createElement('iframe');
+        ifr.title = 'Patient monitor';
+        ifr.setAttribute('loading', 'lazy');
+        ifr.setAttribute('allow', 'fullscreen; autoplay');
+        ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        // A refused frame still reports that it loaded, so the report is only believed on this website's own address.
+        ifr.addEventListener('load', function () { ok = home; });
+        ifr.src = url();
+        frame.insertBefore(ifr, msg);
+        timer = setTimeout(function () { if (!ok) { fail(); } }, 8000);
+      }
+      function sync() {
+        tab.href = url();
+        sidePanel.querySelectorAll('[data-p]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-p') === patient ? 'true' : 'false'); });
+      }
+      go.addEventListener('click', function () { run(); if (ifr) { ifr.focus(); } });
+      sidePanel.addEventListener('click', function (e) {
+        var t = e.target.closest('[data-p]');
+        if (t) { patient = t.getAttribute('data-p'); sync(); run(); return; }
+        if (e.target.closest('[data-full]')) {
+          if (!started) { run(); }
+          var p = goFull.call(frame);
+          if (p && p.catch) { p.catch(function () {}); }
+        }
+      });
+      sidePanel.querySelector('select').addEventListener('change', function (e) {
+        skin = e.target.value; sync();
+        if (started) { run(); }
+      });
+    });
+  }
 
   // Soundboard sample, laid out like the real board in the platform: tabs, sound tiles, "Now playing" with a
   // volume for each sound, master volume and Stop all. Nothing loads until a sound is tapped.
@@ -120,6 +260,165 @@
     function keep(box, sel) { var el = box.querySelector(sel); if (el) { el.focus({ preventScroll: true }); } }
     window.addEventListener('pagehide', stopAll);
     draw();
+  }
+
+  // Day planner sample, laid out like the planner in the platform: a day of lesson tiles, morning and afternoon.
+  // A tile opens the side board with that lesson's aim and, for five lessons, four of its slides.
+  // No slide picture is fetched until its lesson is opened.
+  function planner() {
+    var mounts = d.querySelectorAll('[data-planner]');
+    if (!mounts.length) { return; }
+    // id, start, title, minutes, afternoon, taught, aim, outcomes (lessons with slides), slide descriptions
+    var DAY = [
+      ['intro', '09:00', 'Welcome, housekeeping, course overview and assessment methods', 20, 0, 1,
+        'Learners know what the three days involve, how they will be assessed and what is expected of them.'],
+      ['role', '09:20', 'Role and responsibilities of a first aider, infection control and consent', 35, 0, 1,
+        'Learners understand the role and responsibilities of a workplace first aider, how to prevent infection and when consent is needed.',
+        ['Identify the role and responsibilities of a first aider.', 'Identify how to minimise the risk of infection to themselves and others.', 'Identify the need for consent to provide first aid.'],
+        ['Cover slide: Role and responsibilities of a first aider, infection control and consent, with the training company’s name and logo',
+          'Slide: What does a first aider do? A numbered list of seven duties, from assessing an incident safely to dealing with post-incident stress',
+          'Slide: Staying safe from infection, in five steps from covering your own cuts to washing your hands again',
+          'Check question: When is consent implied? Answer: when the casualty is unresponsive and cannot give consent']],
+      ['scene', '09:55', 'Scene survey, primary survey and summoning help', 45, 0, 1,
+        'Learners can assess an emergency situation safely: conduct a scene survey, a primary survey of a casualty and summon help.',
+        ['Conduct a scene survey.', 'Conduct a primary survey of a casualty using DR C ABCDE.', 'Summon appropriate assistance when necessary.'],
+        ['Cover slide: Scene survey, primary survey and summoning help, with the training company’s name and logo',
+          'Slide: DR C ABCDE, the primary survey, with one line for each letter from Danger to Exposure',
+          'Slide: Calling for help, five points including calling 999 or 112 on speakerphone',
+          'Check question: What details do you give the call handler? Answer: where you are, what happened, the number of casualties and what is wrong with them, and your phone number']],
+      ['', '10:40', 'Break', 15, 0, 1],
+      ['cpr', '10:55', 'CPR and safe use of an AED', 70, 0, 0,
+        'Learners can recognise when CPR is needed and demonstrate adult CPR with an AED on a manikin.',
+        ['Identify when to administer CPR.', 'Demonstrate adult CPR on a manikin: 30 compressions, then 2 breaths.', 'Place AED pads correctly and follow the AED’s instructions.'],
+        ['Cover slide: CPR and safe use of an AED, with the training company’s name and logo',
+          'Slide: 30 : 2 in large figures. 30 chest compressions then 2 rescue breaths',
+          'Slide: Using an AED, in five steps from switching it on to restarting CPR when told',
+          'Check question: How deep and how fast are adult compressions? Answer: 5 to 6 cm deep at 100 to 120 compressions a minute']],
+      ['', '12:05', 'Lunch', 30, 1, 0],
+      ['recovery', '12:35', 'Unconscious casualty: the recovery position and monitoring breathing', 40, 1, 0,
+        'Learners can identify when to use the recovery position, place a casualty in it and keep monitoring their breathing.',
+        ['Identify when a casualty should be placed in the recovery position.', 'Demonstrate placing a casualty into the recovery position.', 'Demonstrate continual monitoring of breathing.'],
+        ['Cover slide: Unconscious casualty: the recovery position and monitoring breathing, with the training company’s name and logo',
+          'Slide: The recovery position: when? Five points, starting with a lowered level of response',
+          'Slide: Placing a casualty in the recovery position, in six steps',
+          'Check question: When would you put a casualty in the recovery position? Answer: when they have lowered response levels, are breathing normally, do not need CPR and are uninjured, or the airway is at risk']],
+      ['seizures', '13:15', 'Seizures', 15, 1, 0,
+        'Learners can identify how to give first aid to a casualty having a generalised seizure.'],
+      ['choking', '13:30', 'Choking', 35, 1, 0,
+        'Learners can recognise when a casualty is choking and demonstrate first aid for a choking adult using a training device.',
+        ['Identify mild and severe choking.', 'Demonstrate encouraging to cough, up to 5 back blows and up to 5 abdominal thrusts.', 'Say when to call 999 or 112 and start CPR.'],
+        ['Cover slide: Choking, with the training company’s name and logo',
+          'Slide: Mild or severe choking? The signs of each',
+          'Slide: Severe choking in an adult, in six steps from encouraging a cough to starting CPR',
+          'Check question: How many back blows and abdominal thrusts? Answer: up to 5 back blows then up to 5 abdominal thrusts']],
+      ['', '14:05', 'Break', 10, 1, 0],
+      ['bleeding', '14:15', 'Wounds and external bleeding', 50, 1, 0,
+        'Learners can identify life-threatening bleeding and give first aid to a casualty with external bleeding.'],
+      ['shock', '15:05', 'Shock', 20, 1, 0,
+        'Learners know how to recognise and give first aid to a casualty suffering from shock.'],
+      ['minor', '15:25', 'Minor injuries, nosebleeds and minor burns and scalds', 30, 1, 0,
+        'Learners know how to give first aid for minor injuries: small cuts, grazes, bruises, splinters, nosebleeds, and minor burns and scalds.'],
+      ['practice', '15:55', 'Practical assessments: Unit 1 skills', 30, 1, 0,
+        'Learners complete any Unit 1 practical assessments still to be observed.'],
+      ['paper', '16:25', 'Unit 1 invigilated multiple choice paper (15 questions, 25 minutes)', 25, 1, 0,
+        'Learners sit the Unit 1 multiple choice paper under examination conditions.']
+    ];
+    var by = {}; DAY.forEach(function (l) { if (l[0]) { by[l[0]] = l; } });
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var side = window.matchMedia ? window.matchMedia('(min-width:980px)') : { matches: true };
+    var cols = window.matchMedia ? window.matchMedia('(min-width:700px)') : { matches: true };
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function src(id, n) { return 'assets/img/planner/' + id + '-' + (n + 1) + '.webp'; }
+
+    mounts.forEach(function (box, k) {
+      var bid = 'pl-board-' + k, open = '', at = 0;
+      var h = '<div class="pl-wrap"><div class="pl-plan"><div class="pl-head"><b>First Aid at Work · Day 1</b><span>09:00 to 16:50 · 7h 50m</span></div>' +
+        '<p class="pl-hint">Tap a lesson to open it. Five have sample slides.</p><div class="pl-cols">';
+      [0, 1].forEach(function (pm) {
+        h += '<div class="pl-half"><p class="pl-ampm" aria-hidden="true">' + (pm ? 'PM' : 'AM') + '</p><ol aria-label="' + (pm ? 'Afternoon' : 'Morning') + '">';
+        DAY.forEach(function (l) {
+          if (l[4] !== pm) { return; }
+          var inner = '<span class="pl-grip" aria-hidden="true"></span><span class="pl-time">' + l[1] + '</span><span class="pl-body"><span class="pl-title">' + esc(l[2]) + '</span>' +
+            '<span class="pl-meta">' + l[3] + ' min' + (l[8] ? ' <span class="pl-chip">Slides</span>' : '') + '</span></span>';
+          if (!l[0]) { h += '<li><div class="pl-tile rest' + (l[5] ? ' done' : '') + '">' + inner + '</div></li>'; return; }
+          h += '<li><button type="button" class="pl-tile' + (l[5] ? ' done' : '') + '" aria-expanded="false" aria-controls="' + bid + '" data-l="' + l[0] + '">' + inner +
+            '<span class="pl-tick" aria-hidden="true">✓</span></button></li>';
+        });
+        h += '</ol></div>';
+      });
+      h += '</div></div><section class="pl-board" id="' + bid + '" tabindex="-1" aria-labelledby="' + bid + '-h"></section></div>';
+      box.innerHTML = h;
+      box.classList.add('on');
+      var wrap = box.querySelector('.pl-wrap'), board = box.querySelector('.pl-board');
+
+      // Beside the plan on a wide screen; under the tapped column on a phone; under the plan in between.
+      function place() {
+        var tile = open && box.querySelector('[data-l="' + open + '"]');
+        if (tile && !cols.matches) { tile.closest('.pl-half').after(board); } else if (board.parentNode !== wrap) { wrap.appendChild(board); }
+        board.hidden = !open && !side.matches;
+      }
+      function show() {
+        var img = board.querySelector('.pl-slide img'), l = by[open];
+        if (!img) { return; }
+        img.src = src(open, at); img.alt = l[8][at];
+        board.querySelector('.pl-count').textContent = 'Slide ' + (at + 1) + ' of ' + l[8].length;
+        board.querySelector('[data-prev]').setAttribute('aria-disabled', at === 0 ? 'true' : 'false');
+        board.querySelector('[data-next]').setAttribute('aria-disabled', at === l[8].length - 1 ? 'true' : 'false');
+        if (at + 1 < l[8].length) { new Image().src = src(open, at + 1); }
+      }
+      function draw() {
+        var l = by[open], b;
+        box.querySelectorAll('[data-l]').forEach(function (t) { t.setAttribute('aria-expanded', t.getAttribute('data-l') === open ? 'true' : 'false'); });
+        if (!l) {
+          b = '<h3 id="' + bid + '-h">Pick a lesson to see its slides.</h3><p>Each lesson opens here with its aim. Five lessons on this day have sample slides.</p>' +
+            '<div class="pl-slide pl-empty" aria-hidden="true"><span>Slides show here</span></div>';
+        } else {
+          b = '<div class="pl-btop"><span class="pl-when">Starts ' + l[1] + ' · ' + l[3] + ' minutes</span><button type="button" class="pl-btn" data-close>Close</button></div>' +
+            '<h3 id="' + bid + '-h">' + esc(l[2]) + '</h3><div class="pl-cap">Aim</div><p>' + esc(l[6]) + '</p>';
+          if (l[8]) {
+            b += '<div class="pl-cap">By the end, learners can</div><ul class="pl-pts">' + l[7].map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' +
+              '<div class="pl-cap">Slides</div><figure class="pl-slide"><img width="1280" height="720" loading="lazy" decoding="async" alt=""></figure>' +
+              '<div class="pl-nav"><button type="button" class="pl-btn" data-prev>Previous</button><span class="pl-count" aria-live="polite"></span><button type="button" class="pl-btn" data-next>Next</button></div>';
+          } else {
+            b += '<p class="pl-note">Slides for this lesson are in the platform.</p>';
+          }
+        }
+        board.innerHTML = b;
+        place();
+        show();
+      }
+      function step(by1) {
+        var l = by[open];
+        if (!l || !l[8]) { return; }
+        var n = Math.max(0, Math.min(l[8].length - 1, at + by1));
+        if (n !== at) { at = n; show(); }
+      }
+      function close() {
+        var tile = open && box.querySelector('[data-l="' + open + '"]');
+        if (!tile) { return; }
+        open = ''; draw();
+        tile.focus({ preventScroll: true });
+      }
+      box.addEventListener('click', function (e) {
+        var t = e.target.closest('[data-l]');
+        if (t) {
+          open = t.getAttribute('data-l'); at = 0; draw();
+          board.focus({ preventScroll: true });
+          if (!side.matches) { board.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); }
+          return;
+        }
+        if (e.target.closest('[data-close]')) { close(); return; }
+        if (e.target.closest('[data-prev]')) { step(-1); return; }
+        if (e.target.closest('[data-next]')) { step(1); }
+      });
+      box.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && open) { close(); return; }
+        if (!board.contains(e.target)) { return; }
+        if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+      });
+      [side, cols].forEach(function (q) { if (q.addEventListener) { q.addEventListener('change', place); } });
+      draw();
+    });
   }
 
   // Motion is extra: the page is complete without it, and it stays off when the visitor asks for less motion.
