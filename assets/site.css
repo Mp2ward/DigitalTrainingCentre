@@ -624,3 +624,10 @@ button.pl-tile:hover{background:var(--ground);transform:translateY(-1px)}
 .head{background:#edf0f8;padding:44px 0 40px;margin-bottom:48px}
 main > .block + .block{background:#edf0f8;padding-top:60px;padding-bottom:64px}
 .head:has(+ .af){background:none;margin-bottom:0;padding:44px 0 34px}
+
+/* "Next" at the foot of a feature page: a large navy button in the middle. */
+.next{border-top:0;padding:44px 0 56px;text-align:center}
+.next a{min-height:60px;padding:0 34px;border-radius:6px;background:var(--navy);color:#fff;font-size:1.2rem;font-weight:700}
+.next a::after{content:"\2192";margin-left:12px}
+.next a:hover{background:#16286a;text-decoration:none}
+.next span{color:#c5cee6;font-weight:600;margin-right:10px}
