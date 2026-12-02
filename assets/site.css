@@ -279,7 +279,16 @@ dialog.panel::backdrop{background:rgba(8,12,30,.6)}
 .story-title{font-size:clamp(1.7rem,3vw,2.3rem)!important;font-weight:800!important;letter-spacing:-.03em!important;margin:0!important}
 .prose h3{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;margin:1.8em 0 .5em}
 .prose .meta{margin:12px 0 28px;font-size:15.5px}
-.story-side img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;box-shadow:var(--sh-flat)}
+.story-side figure{margin:0;max-width:300px}
+/* quiz screenshots in the story: big-screen figures, and phones in a row (stacked on a small screen) */
+.prose figure.shot img,.teaser .shot img{aspect-ratio:auto;object-fit:fill;border-radius:10px}
+.prose li figure.shot{margin:16px 0 26px}
+.prose .shot figcaption,.prose .cap{font-size:14.5px;line-height:1.4}
+.phones{display:grid;gap:26px;justify-items:center;margin:18px 0 28px}
+.phones figure{margin:0;width:100%;max-width:230px}
+.phones .phone{box-shadow:var(--sh-lift)}
+.prose .phone img{aspect-ratio:auto;border-radius:0}
+@media(min-width:640px){.phones{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start;justify-items:stretch}.phones figure{max-width:none}}
 @media(max-width:979px){.story-side{display:none}}
 @media(min-width:980px){.story-grid{grid-template-columns:minmax(0,680px) minmax(0,1fr);gap:72px;align-items:start}.story-side{position:sticky;top:96px}}
 
