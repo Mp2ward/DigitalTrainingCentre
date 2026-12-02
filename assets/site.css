@@ -623,6 +623,4 @@ button.pl-tile:hover{background:var(--ground);transform:translateY(-1px)}
 /* Soft strips on the inner pages, to match the home page: behind each page heading and every other section. */
 .head{background:#edf0f8;padding:44px 0 40px;margin-bottom:48px}
 main > .block + .block{background:#edf0f8;padding-top:60px;padding-bottom:64px}
-.af{padding:38px 0 42px}
-.af:nth-of-type(odd){background:#edf0f8}
-.head + .af{padding-top:0}
+.head:has(+ .af){background:none;margin-bottom:0;padding:44px 0 34px}
