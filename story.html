@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Story: how we build it | Digital Training Centre</title>
-<meta name="description" content="How we design the tools, and why. The thinking behind the live QR quiz, and how it works step by step.">
-<meta property="og:title" content="Story: how we build it | Digital Training Centre">
-<meta property="og:description" content="How we design the tools, and why. The thinking behind the live QR quiz, and how it works step by step.">
+<title>Stories | Digital Training Centre</title>
+<meta name="description" content="How Digital Training Centre is built, where it came from and how it is used.">
+<meta property="og:title" content="Stories | Digital Training Centre">
+<meta property="og:description" content="How Digital Training Centre is built, where it came from and how it is used.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Digital Training Centre">
 <meta name="color-scheme" content="light">
@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=12022156">
-<script src="assets/site.js?v=12022156"></script>
+<link rel="stylesheet" href="assets/site.css?v=12022211">
+<script src="assets/site.js?v=12022211"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,66 +40,40 @@
 
 <main id="main">
 
-<section class="head" style="padding-bottom:30px">
+<section class="head">
   <div class="wrap">
-    <h1>How we build it</h1>
-    <p class="intro">How we design the tools, and why.</p>
+    <h1>Stories</h1>
+    <p class="intro">How we build the tools, where they came from and how they are used.</p>
   </div>
 </section>
 
-<div class="block">
-  <div class="wrap story-grid">
-    <div class="prose">
-    <h2 class="story-title">Why we built a quiz people scan with their phone</h2>
-    <p class="meta">By Digital Training Centre</p>
-    <p>Every long course has a dip. It is mid afternoon, the room is warm and nobody has any questions.</p>
-    <p>A quiet room tells you nothing about what has gone in. So we built a live quiz into Digital Training Centre.</p>
-
-    <h3>Why a game helps</h3>
-    <p>Trying to remember something helps it stick. A quiz makes everyone in the room try, not only the confident person at the front.</p>
-    <p>It helps the instructor too. If most of the room picks the wrong answer, you find out while there is still time to go over it.</p>
-
-    <figure><img src="assets/img/photo-teach.webp" width="1400" height="934" loading="lazy" alt="A trainer presenting to a seated group"></figure>
-
-    <h3>How it works</h3>
-    <ol>
-      <li>Pick a quiz and choose 10, 15 or 20 questions.</li>
-      <li>Put it on the big screen. It shows a QR code and a six-character code.
-        <figure class="shot"><img src="assets/img/quiz-screen-lobby.webp" width="1600" height="890" loading="lazy" alt="Quiz lobby on the big screen with a QR code, the join code DEMO12 and ten players' creatures"><figcaption>The big screen shows the codes and who has joined.</figcaption></figure></li>
-      <li>Learners scan the code. The quiz opens in the phone's browser, with no app and no account.</li>
-      <li>Everyone picks a creature and a tile colour.
-        <div class="phones">
-          <figure><div class="phone"><img src="assets/img/quiz-phone-join.webp" width="780" height="1647" loading="lazy" alt="Phone screen with a penguin creature chosen, eight tile colours, more creatures to pick from and a name box"></div><figcaption class="cap">Pick a creature, a colour and a name.</figcaption></figure>
-          <figure><div class="phone"><img src="assets/img/quiz-phone-answer.webp" width="780" height="1647" loading="lazy" alt="Phone screen with a first aid question, a countdown at 14 and four coloured answer buttons"></div><figcaption class="cap">Tap an answer before the countdown ends.</figcaption></figure>
-          <figure><div class="phone"><img src="assets/img/quiz-phone-result.webp" width="780" height="1647" loading="lazy" alt="Phone screen saying Correct, plus 1070 points, three in a row and position 2, with the right answer highlighted"></div><figcaption class="cap">Then see your points, streak and position.</figcaption></figure>
-        </div></li>
-      <li>Each question shows on the big screen with a countdown. Learners answer on their phones.
-        <figure class="shot"><img src="assets/img/quiz-screen-question.webp" width="1600" height="513" loading="lazy" alt="Big screen with a first aid question, four coloured answers, a countdown at 14 and six of ten players answered"><figcaption>The question, the countdown and how many have answered.</figcaption></figure></li>
-      <li>The right answer is shown, with a count of how many chose each option.
-        <figure class="shot"><img src="assets/img/quiz-screen-reveal.webp" width="1600" height="992" loading="lazy" alt="Big screen with the right answer highlighted, a count beside each option, a line explaining why and the top five players"><figcaption>The right answer, the count for each option and why.</figcaption></figure></li>
-      <li>The top three get a podium and everyone sees the leaderboard.
-        <figure class="shot"><img src="assets/img/quiz-screen-podium.webp" width="1600" height="1107" loading="lazy" alt="Final scores on the big screen with three creatures on a podium, confetti and the leaderboard below"><figcaption>The podium, with the leaderboard underneath.</figcaption></figure></li>
-    </ol>
-
-    <h3>The choices we made</h3>
-    <p><b>No accounts.</b> Every minute spent on passwords is a minute not spent learning. If a phone locks, the learner is put back in as the same player.</p>
-    <p><b>Creatures, not photos.</b> A made-up name lets people play without worrying about looking daft. Anyone who wants their real name on the board can type it.</p>
-    <p><b>Sound on the big screen only.</b> The room hears the music and the countdown. Phones stay almost silent, and there is a mute button.</p>
-    <p><b>Being right counts more than speed.</b> A correct answer scores between 500 and 1,000 points, depending on how fast it came in. Answers in a row add a bonus. A wrong answer scores nothing.</p>
-
-    <h3>What the instructor sees</h3>
-    <p>After each question you see how many people chose each option. If half the room picks the same wrong answer, stop and teach it again.</p>
-
-    <h3>What we learned</h3>
-    <p>Keep the joining step short and keep the noise at the front of the room. Always show why an answer is right, because that is where the teaching happens.</p>
-
-    <p style="margin-top:2em"><a class="more" href="e-learning.html">See E-learning</a></p>
-    </div>
-    <aside class="story-side" aria-label="The quiz on a phone">
-      <figure class="shot"><img src="assets/img/quiz-phone-placing.webp" width="780" height="730" loading="lazy" alt="Phone screen at the end of the quiz showing a silver medal and You came 2 of 10"><figcaption>At the end, each phone shows where its player came.</figcaption></figure>
-    </aside>
+<section class="st-list" aria-label="Stories">
+  <div class="wrap">
+    <ul class="st-cards">
+      <li><a class="st-card" href="story-quiz.html">
+        <div class="st-pic"><img src="assets/img/quiz-collage.webp" loading="lazy" alt="The live quiz on the big screen and on a phone" style="object-position:left top"></div>
+        <p class="st-kick">Gamified learning</p>
+        <h2>Why we built a quiz people scan with their phone</h2>
+        <p class="st-sum">The live quiz, the choices behind it, and what the research says about games in learning.</p>
+        <p class="st-meta">4 minute read</p>
+      </a></li>
+      <li><a class="st-card" href="story-stop-the-bleed.html">
+        <div class="st-pic"><img src="assets/img/story-miles.webp" loading="lazy" alt="Miles Ward in army uniform" style="object-position:center 20%"></div>
+        <p class="st-kick">Youth Stop the Bleed</p>
+        <h2>Stop the Bleed for 500 young people in Essex</h2>
+        <p class="st-sum">Delivered to youth organisations in Essex, UK, by Miles Ward. The course is on every licence.</p>
+        <p class="st-meta">2 minute read</p>
+      </a></li>
+      <li><a class="st-card" href="story-scenesounds.html">
+        <div class="st-pic"><img src="assets/img/story-scenesounds.webp" loading="lazy" alt="The SceneSounds app with its board of sound tiles" style="object-position:left top"></div>
+        <p class="st-kick">Where it started</p>
+        <h2>It started with a sound app</h2>
+        <p class="st-sum">SceneSounds.app is a free, open source sound app for immersive scenarios.</p>
+        <p class="st-meta">2 minute read</p>
+      </a></li>
+    </ul>
   </div>
-</div>
+</section>
 
 </main>
 
