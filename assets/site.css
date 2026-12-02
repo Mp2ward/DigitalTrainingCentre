@@ -364,9 +364,12 @@ dialog.panel::backdrop{background:rgba(8,12,30,.6)}
 .pl-wrap{display:grid;gap:18px;align-items:start}
 .pl-plan,.pl-board{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh-flat)}
 .pl-plan{padding:16px 12px 8px;min-width:0}
-.pl-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px;padding:0 6px}
+.pl-head{width:100%;background:none;border:0;font:inherit;text-align:left;cursor:pointer;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px;padding:0 6px}
 .pl-head b{font-size:1.2rem;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
 .pl-head span{font-size:14px;font-weight:600;color:#56607a;font-variant-numeric:tabular-nums}
+.pl-open{flex:1 1 100%;margin-top:8px;font-style:normal;font-size:14.5px;font-weight:700;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.pl.shut .pl-hint,.pl.shut .pl-cols,.pl.shut .pl-board{display:none}
+.pl.shut .pl-plan{padding-bottom:16px}
 .pl-hint{margin:4px 6px 14px;font-size:14.5px;color:#56607a}
 .pl-cols{display:grid;gap:8px 18px}
 .pl-half{min-width:0}

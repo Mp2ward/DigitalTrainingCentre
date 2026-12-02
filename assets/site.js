@@ -137,6 +137,13 @@
       sidePanel.className = 'mn-side'; sidePanel.innerHTML = h;
       box.appendChild(sidePanel);
       box.classList.add('on');
+      box.classList.add('shut');
+      var head = box.querySelector('.pl-head');
+      head.addEventListener('click', function () {
+        var shut = box.classList.toggle('shut');
+        head.setAttribute('aria-expanded', shut ? 'false' : 'true');
+        head.querySelector('.pl-open').textContent = shut ? 'Open the day' : 'Close';
+      });
       var tab = sidePanel.querySelector('[data-tab]');
       tab.href = url();
 
@@ -332,7 +339,7 @@
 
     mounts.forEach(function (box, k) {
       var bid = 'pl-board-' + k, open = '', at = 0;
-      var h = '<div class="pl-wrap"><div class="pl-plan"><div class="pl-head"><b>First Aid at Work · Day 1</b><span>09:00 to 16:50 · 7h 50m</span></div>' +
+      var h = '<div class="pl-wrap"><div class="pl-plan"><button type="button" class="pl-head" aria-expanded="false"><b>First Aid at Work · Day 1</b><span>09:00 to 16:50 · 7h 50m</span><i class="pl-open">Open the day</i></button>' +
         '<p class="pl-hint">Tap a lesson to open it. Five have sample slides.</p><div class="pl-cols">';
       [0, 1].forEach(function (pm) {
         h += '<div class="pl-half"><p class="pl-ampm" aria-hidden="true">' + (pm ? 'PM' : 'AM') + '</p><ol aria-label="' + (pm ? 'Afternoon' : 'Morning') + '">';
@@ -349,6 +356,13 @@
       h += '</div></div><section class="pl-board" id="' + bid + '" tabindex="-1" aria-labelledby="' + bid + '-h"></section></div>';
       box.innerHTML = h;
       box.classList.add('on');
+      box.classList.add('shut');
+      var head = box.querySelector('.pl-head');
+      head.addEventListener('click', function () {
+        var shut = box.classList.toggle('shut');
+        head.setAttribute('aria-expanded', shut ? 'false' : 'true');
+        head.querySelector('.pl-open').textContent = shut ? 'Open the day' : 'Close';
+      });
       var wrap = box.querySelector('.pl-wrap'), board = box.querySelector('.pl-board');
 
       // Beside the plan on a wide screen; under the tapped column on a phone; under the plan in between.
