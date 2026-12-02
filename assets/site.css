@@ -581,3 +581,27 @@ button.pl-tile:hover{background:var(--ground);transform:translateY(-1px)}
 .cust-row .cust-track img.sq{max-height:84px;margin:-10px 0}
 @media(min-width:700px){.cust-row .cust-track{gap:18px;max-width:900px}.cust-row .cust-track li,.cust-row .cust-track li.cust-name{height:96px;padding:18px 24px}}
 .cust-row{padding-bottom:18px}
+
+/* All features page: tiles like the platform's own, grouped by area. A tile turns over to show what it does. */
+.subnav .sub-all a{font-weight:700;color:var(--navy)}
+.af{padding:0 0 46px}
+.af h2{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#56607a;display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.af h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.af-lead{margin:-6px 0 16px;color:var(--muted);font-size:15px}
+.af-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.flip{display:block;width:100%;height:150px;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;perspective:900px}
+.flip-in{position:relative;display:block;width:100%;height:100%;transition:transform .5s ease;transform-style:preserve-3d}
+.flip[aria-pressed=true] .flip-in{transform:rotateY(180deg)}
+.flip-a,.flip-b{position:absolute;inset:0;display:flex;flex-direction:column;padding:16px;border:1.5px solid var(--line);border-radius:20px;-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden}
+.flip-a{gap:12px;background:#fff;box-shadow:var(--sh-flat)}
+.flip-a i{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px}
+.flip-a svg{width:24px;height:24px;stroke:var(--navy);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.flip-a b{font-size:1.05rem;font-weight:700;letter-spacing:-.012em;line-height:1.2;color:var(--navy)}
+.flip-b{gap:6px;justify-content:center;background:var(--navy);border-color:var(--navy);color:#dfe5f7;transform:rotateY(180deg)}
+.flip-b b{font-size:.95rem;color:#fff}
+.flip-b span{font-size:14px;line-height:1.4}
+.flip:hover .flip-a{border-color:var(--navy)}
+.flip:focus-visible{outline:3px solid #3b5bdb;outline-offset:3px;border-radius:20px}
+@media(min-width:640px){.af-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(min-width:980px){.af-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.af{padding-bottom:56px}}
+@media (prefers-reduced-motion:reduce){.flip-in{transition:none}}

@@ -33,6 +33,9 @@
 
     enquire();
     below();
+    d.querySelectorAll('.flip').forEach(function (b) {
+      b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });
+    });
     pick();
     sounds();
     planner();
