@@ -707,3 +707,8 @@ main > .lic-top + .block{background:none;padding-top:64px}
 .lc-line a{color:var(--navy);text-decoration:none}
 .lc-line a:hover{text-decoration:underline}
 .lic-contact .lc-where{margin-top:14px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#56607a}
+
+/* Story cards: pictures at the same shape as the screenshots, so nothing is cut off at the side. */
+.st-pic{aspect-ratio:16/10}
+.st-end{align-items:center}
+.st-end .btn{min-height:52px}
