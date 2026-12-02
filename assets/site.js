@@ -1,4 +1,4 @@
-/* Digital Training Centre website: mobile menu, the "Book a demo" panel, the home page tile chooser, the soundboard and day planner samples, the patient monitor frame, and a little motion. No libraries. */
+/* Digital Training Centre website: mobile menu, the "Book a demo" day and time picker, the home page tile chooser, the soundboard and day planner samples, the patient monitor frame, and a little motion. No libraries. */
 (function () {
   var d = document;
   d.documentElement.classList.add('js');
@@ -16,15 +16,8 @@
       });
     }
 
-    // "Book a demo" opens the enquiry form: in the page on Licence, otherwise in a pop-up. If the pop-up isn't there yet, it goes to the form on the Licence page.
-    d.querySelectorAll('[data-demo]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var inPage = d.querySelector('.lic-form'), fab = d.querySelector('button.enq-open');
-        if (inPage) { inPage.scrollIntoView({ block: 'start' }); }
-        else if (fab) { fab.click(); }
-        else { location.href = 'licence.html#enquiry'; }
-      });
-    });
+    // "Book a demo" opens the day and time picker (see demo() below).
+    d.querySelectorAll('[data-demo]').forEach(function (b) { b.addEventListener('click', function () { demo(b); }); });
 
     d.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') { return; }
@@ -57,25 +50,82 @@
   }
 
 
-  // The platform's own enquiry form, opened in a pop-up by "Book a demo". The platform's enquiry-embed.js
-  // makes the pop-up from a button; that button is kept hidden and pressed for the visitor. The Licence page
-  // has the form in the page itself. FORM is the public key in the form's link, not a secret.
+  // The platform's own enquiry form. FORM is the public key in the form's link, not a secret.
   var FORM = 'b412e83882a554de564fa7e4296cf787f9bbef718f5e9d5f';
+  var APP = 'https://digitaltrainingcentre.app';
+  function formUrl(message) {
+    return APP + '/enq/' + FORM + '?embed=1&p=' + encodeURIComponent(location.origin + location.pathname) + (message ? '&m=' + encodeURIComponent(message) : '');
+  }
+  // The Licence page has the form in the page itself: a link to #enquiry or #contact scrolls to it.
   function enquire() {
     var form = d.querySelector('.lic-form');
-    if (form) {
-      if (location.hash === '#enquiry') { setTimeout(function () { form.scrollIntoView({ block: 'start' }); }, 60); }
-      return;
+    if (form && location.hash === '#enquiry') { setTimeout(function () { form.scrollIntoView({ block: 'start' }); }, 60); }
+  }
+
+  // Book a demo: pick a working day and a time (UK time, at least four hours from now), then fill in the
+  // platform's enquiry form, which starts with the chosen time. It is a request: we confirm by email.
+  var NOTICE = 4 * 60, HOURS = [9, 10, 11, 12, 13, 14, 15, 16];
+  var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function ukNow() {
+    var o = {};
+    try {
+      new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hour12: false })
+        .formatToParts(new Date()).forEach(function (p) { o[p.type] = parseInt(p.value, 10); });
+    } catch (e) { var n = new Date(); o = { year: n.getFullYear(), month: n.getMonth() + 1, day: n.getDate(), hour: n.getHours(), minute: n.getMinutes() }; }
+    return o;
+  }
+  function demo(from) {
+    var dlg = d.createElement('dialog');
+    if (!dlg.showModal) { location.href = 'licence.html#enquiry'; return; }
+    dlg.className = 'bk'; dlg.setAttribute('aria-labelledby', 'bk-title');
+    var now = ukNow(), nowMin = (now.hour % 24) * 60 + now.minute, days = [], day = null, hour = null;
+    for (var i = 0; days.length < 8 && i < 21; i++) {
+      var t = new Date(Date.UTC(now.year, now.month - 1, now.day + i));
+      if (t.getUTCDay() === 0 || t.getUTCDay() === 6) { continue; }
+      var open = HOURS.filter(function (h) { return i * 1440 + h * 60 - nowMin >= NOTICE; });
+      if (open.length) { days.push({ i: i, open: open, label: DAYS[t.getUTCDay()] + ' ' + t.getUTCDate() + ' ' + MONTHS[t.getUTCMonth()], full: DAYS[t.getUTCDay()] + ' ' + t.getUTCDate() + ' ' + MONTHS[t.getUTCMonth()] + ' ' + t.getUTCFullYear() }); }
     }
-    var place = d.createElement('div');
-    place.hidden = true;
-    place.setAttribute('data-dtc-enquiry', FORM);
-    place.setAttribute('data-button', 'Enquire');
-    place.setAttribute('data-button-class', 'enq-open');
-    d.body.appendChild(place);
-    var s = d.createElement('script');
-    s.async = true; s.src = 'https://digitaltrainingcentre.app/enquiry-embed.js';
-    d.body.appendChild(s);
+    function two(n) { return (n < 10 ? '0' : '') + n; }
+    function pickView() {
+      var h = '<button type="button" class="bk-x" data-x aria-label="Close">Close</button><h2 id="bk-title">Book a demo</h2>' +
+        '<p class="bk-lead">Choose a day and a time. We will confirm by email. Times are UK time.</p>' +
+        '<p class="bk-cap" id="bk-d">Day</p><div class="bk-days" role="group" aria-labelledby="bk-d">';
+      days.forEach(function (x, n) { h += '<button type="button" class="bk-b" data-day="' + n + '" aria-pressed="' + (day === n ? 'true' : 'false') + '">' + x.label + '</button>'; });
+      h += '</div><p class="bk-cap" id="bk-t">Time</p><div class="bk-times" role="group" aria-labelledby="bk-t">';
+      HOURS.forEach(function (hr) {
+        var ok = day !== null && days[day].open.indexOf(hr) >= 0;
+        h += '<button type="button" class="bk-b" data-hour="' + hr + '"' + (ok ? '' : ' disabled') + ' aria-pressed="' + (ok && hour === hr ? 'true' : 'false') + '">' + two(hr) + ':00</button>';
+      });
+      h += '</div><p class="bk-note">' + (day === null ? 'Pick a day to see the times.' : 'Demos need at least four hours\' notice.') + '</p>' +
+        '<div class="bk-acts"><button type="button" class="btn" data-go' + (day !== null && hour !== null ? '' : ' disabled') + '>Continue</button>' +
+        '<button type="button" class="bk-link" data-ask>Just ask a question</button></div>';
+      dlg.innerHTML = h;
+    }
+    function formView(message) {
+      dlg.innerHTML = '<button type="button" class="bk-x" data-x aria-label="Close">Close</button>' +
+        (message ? '<p class="bk-chosen"><b>' + message.replace('Demo requested: ', '') + '</b><button type="button" class="bk-link" data-back>Change</button></p>' : '') +
+        '<iframe class="bk-frame" title="Your details" src="' + formUrl(message) + '"></iframe>';
+    }
+    function onMsg(e) {
+      var f = dlg.querySelector('.bk-frame');
+      if (!f || e.source !== f.contentWindow || e.origin !== APP || !e.data || e.data.type !== 'dtc-enquiry:height') { return; }
+      var hgt = Number(e.data.height);
+      if (isFinite(hgt)) { f.style.height = Math.max(200, Math.min(hgt, window.innerHeight * 0.92 - 110)) + 'px'; }
+    }
+    dlg.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t === dlg || t.hasAttribute('data-x')) { dlg.close(); return; }
+      if (t.hasAttribute('data-day')) { day = Number(t.getAttribute('data-day')); if (hour !== null && days[day].open.indexOf(hour) < 0) { hour = null; } pickView(); return; }
+      if (t.hasAttribute('data-hour')) { hour = Number(t.getAttribute('data-hour')); pickView(); return; }
+      if (t.hasAttribute('data-go')) { formView('Demo requested: ' + days[day].full + ' at ' + two(hour) + ':00 (UK time)'); return; }
+      if (t.hasAttribute('data-ask')) { formView(''); return; }
+      if (t.hasAttribute('data-back')) { pickView(); }
+    });
+    dlg.addEventListener('close', function () { window.removeEventListener('message', onMsg); dlg.remove(); if (from && from.focus) { from.focus(); } });
+    window.addEventListener('message', onMsg);
+    pickView();
+    d.body.appendChild(dlg);
+    dlg.showModal();
   }
 
   // The fade along the bottom of the window: shown while there is more page below, gone at the end.

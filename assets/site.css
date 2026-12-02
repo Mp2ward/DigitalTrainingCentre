@@ -733,3 +733,23 @@ main > .lic-top + .block{background:none;padding-top:64px}
   .nav .signin:hover{color:#fff;background:#16286a}
 }
 .end p{max-width:36em}
+
+/* Book a demo: day and time picker, then the enquiry form, in one pop-up. */
+.bk{width:min(94vw,560px);max-height:92vh;overflow:auto;margin:auto;padding:26px 22px 22px;border:0;border-radius:18px;background:#fff;color:var(--text);box-shadow:0 22px 60px rgba(13,27,76,.3)}
+.bk::backdrop{background:rgba(13,27,76,.5)}
+.bk h2{font-size:1.7rem;font-weight:800;letter-spacing:-.03em}
+.bk-lead{margin:8px 0 18px}
+.bk-cap{margin:14px 0 8px;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#56607a}
+.bk-days,.bk-times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.bk-b{min-height:46px;padding:0 6px;border:1.5px solid #c5cbdc;border-radius:6px;background:#fff;color:var(--navy);font:600 14.5px/1.15 var(--font);cursor:pointer}
+.bk-b:hover:not(:disabled){border-color:var(--navy)}
+.bk-b[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.bk-b:disabled{color:#aab1c4;background:#f4f5f9;border-color:#e3e6ee;cursor:default;text-decoration:line-through}
+.bk-note{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.bk-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:20px}
+.bk .btn:disabled{opacity:.45;cursor:default}
+.bk-link{border:0;background:none;padding:0;min-height:44px;color:var(--navy);font:600 15px/1 var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.bk-x{float:right;min-height:36px;padding:0 12px;border:1.5px solid #c5cbdc;border-radius:6px;background:#fff;color:var(--navy);font:600 14px/1 var(--font);cursor:pointer}
+.bk-chosen{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:0 0 6px;padding:10px 14px;border-left:4px solid var(--navy);background:#edf0f8;clear:both}
+.bk-chosen b{color:var(--navy)}
+.bk-frame{display:block;width:100%;height:60vh;border:0;clear:both}
