@@ -476,10 +476,23 @@ button.pl-tile:hover{background:var(--ground);transform:translateY(-1px)}
 .say-run:hover .say-track{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.say-track{animation:none}.say-run{width:auto;overflow-x:auto}.say-track[aria-hidden]{display:none}}
 
-/* Soundboard clips on the simulated patient page. */
-.clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
-.clips video{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#000;border:1px solid #cfd5e3}
-@media(min-width:700px){.clips{gap:22px;max-width:900px}}
+/* Soundboard clips on the simulated patient page: three cards with their own play button. */
+.clips-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin-top:44px;padding-top:22px;border-top:2px solid var(--navy)}
+.clips-head h3{font-size:clamp(1.4rem,2.4vw,1.8rem);font-weight:800;letter-spacing:-.025em}
+.clips-head p{margin:0;color:var(--muted)}
+.clips{display:grid;gap:22px;margin-top:22px}
+.clip{margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--sh-flat)}
+.clip-v{position:relative;background:#000}
+.clip video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.clip-play{position:absolute;inset:0;display:grid;place-items:center;width:100%;border:0;padding:0;cursor:pointer;background:linear-gradient(180deg,rgba(13,27,76,0) 55%,rgba(13,27,76,.45))}
+.clip-play svg{width:72px;height:72px;padding:20px 18px 20px 24px;border-radius:50%;background:var(--navy);fill:#fff;box-shadow:0 8px 22px rgba(13,27,76,.4);border:2px solid #fff;transition:transform .2s ease}
+.clip-play:hover svg{transform:scale(1.08)}
+.clip.playing .clip-play{display:none}
+.clip figcaption{padding:16px 18px 18px;font-size:15px;line-height:1.45;color:var(--text)}
+.clip figcaption span{display:block;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#56607a}
+.clip figcaption b{display:block;margin:4px 0 4px;font-size:1.15rem;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
+@media(min-width:700px){.clips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 
 /* Home page: licensed customers, logos moving slowly across. */
 .cust{padding:8px 0 56px;overflow:hidden}
@@ -669,3 +682,18 @@ main > .block + .block{background:#edf0f8;padding-top:60px;padding-bottom:64px}
 .st-refs li{font-size:16px!important;padding:12px 0;border-top:1px solid var(--line);margin:0!important}
 .st-end{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px;padding-top:28px;border-top:2px solid var(--navy)}
 @media(min-width:700px){.st-portrait{float:right;margin:6px 0 20px 32px!important}}
+
+/* Licence page: white heading, the four fee tiles on a soft strip, then white. The tiles turn over for more. */
+.head:has(+ .lic-top){background:none;margin-bottom:0;padding:44px 0 34px}
+.lic-top{background:#edf0f8;padding:52px 0 56px}
+main > .lic-top + .block{background:none;padding-top:64px}
+.lic-flip{height:230px}
+.lic-flip .flip-a{gap:0;padding:24px 22px;border-color:#c5cbdc;border-radius:22px}
+.lic-flip .flip-b{padding:24px 22px;border-radius:22px;gap:10px}
+.lic-flip .flip-b b{font-size:1.15rem}
+.lic-flip .flip-b span{font-size:15.5px;line-height:1.5}
+.lf-t{font-size:1.2rem!important;font-weight:700}
+.lf-who{color:var(--muted);font-size:15px;margin:4px 0 16px}
+.lic-flip .price{display:block}
+.lf-more{margin-top:auto;font-size:13.5px;font-weight:700;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.lic-flip:focus-visible{border-radius:22px}

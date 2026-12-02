@@ -33,6 +33,15 @@
 
     enquire();
     below();
+    // Soundboard clips: our own play button starts the video and then hands over to the normal controls.
+    d.querySelectorAll('.clip').forEach(function (c) {
+      var v = c.querySelector('video'), b = c.querySelector('.clip-play');
+      if (!v || !b) { return; }
+      b.addEventListener('click', function () {
+        d.querySelectorAll('.clip video').forEach(function (o) { if (o !== v) { o.pause(); } });
+        c.classList.add('playing'); v.controls = true; v.play();
+      });
+    });
     // The feature tabs stay in view under the top bar: tell the page how tall the top bar is.
     var bar = d.querySelector('.hdr');
     function barH() { if (bar) { d.documentElement.style.setProperty('--hdr-h', bar.offsetHeight + 'px'); } }
