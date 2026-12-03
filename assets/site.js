@@ -18,7 +18,7 @@
 
     // "Book a demo" opens the day and time picker (see demo() below).
     d.querySelectorAll('[data-demo]').forEach(function (b) { b.addEventListener('click', function () { demo(b); }); });
-    d.querySelectorAll('[data-message]').forEach(function (b) { b.addEventListener('click', function () { demo(b, true); }); });
+    d.querySelectorAll('[data-message]').forEach(function (b) { b.addEventListener('click', function () { demo(b, b.getAttribute('data-message') || true); }); });
 
     d.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') { return; }
@@ -175,9 +175,9 @@
         '<button type="button" class="bk-link" data-ask>Just ask a question</button></div>';
       dlg.innerHTML = h;
     }
-    function formView(message) {
+    function formView(message, plain) {      // plain: a message with no day and time to go back and change
       dlg.innerHTML = '<button type="button" class="bk-x" data-x aria-label="Close">Close</button>' +
-        (message ? '<p class="bk-chosen"><b>' + message.replace('Demo requested: ', '') + '</b><button type="button" class="bk-link" data-back>Change</button></p>' : '') +
+        (message && !plain ? '<p class="bk-chosen"><b>' + message.replace('Demo requested: ', '') + '</b><button type="button" class="bk-link" data-back>Change</button></p>' : '') +
         '<iframe class="bk-frame" title="Your details" src="' + formUrl(message) + '"></iframe>';
     }
     function onMsg(e) {
@@ -197,7 +197,7 @@
     });
     dlg.addEventListener('close', function () { window.removeEventListener('message', onMsg); dlg.remove(); if (from && from.focus) { from.focus(); } });
     window.addEventListener('message', onMsg);
-    if (ask) { formView(''); } else { pickView(); }
+    if (ask) { formView(ask === true ? '' : ask, true); } else { pickView(); }
     d.body.appendChild(dlg);
     dlg.showModal();
   }

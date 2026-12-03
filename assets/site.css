@@ -961,3 +961,56 @@ main > .block.pp-sec{padding-bottom:0}
   .pp-card{position:absolute;top:50%;right:14px;width:47%;margin:0;transform:translateY(-50%);padding:14px 16px}
   .pp-ticks li{font-size:14px;padding:6px 0}
 }
+/* Delivery: the grid's ticks carried across to an example paper form */
+.tf h2{margin-bottom:8px}
+.tf-lead{max-width:38em;margin:0 0 26px}
+.tf-stage{max-width:1000px;margin:0 auto}
+.tf-stage .shot{margin:0}
+.tf-land{position:relative;display:flex;align-items:flex-start;justify-content:flex-end;gap:6px;margin-top:-28px;padding:0 4px 30px 0}
+.tf-curve{flex:none;width:19%;max-width:150px;height:auto;margin-top:44px;fill:none;stroke:var(--navy);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.tf-paper{width:78%;max-width:440px;background:#fff;box-shadow:0 14px 34px rgba(13,27,76,.22);transform:rotate(2.5deg)}
+.tf-paper{padding:18px 18px 16px;border:1px solid #cfd5e3;border-radius:3px;font-size:12px;color:#16203d}
+.tf-ph{display:flex;gap:12px;align-items:center;padding-bottom:10px;border-bottom:2px solid #16203d}
+.tf-logo{flex:none;display:grid;place-items:center;width:74px;height:40px;border:1px dashed #9aa3bb;font-size:9px;line-height:1.2;text-align:center;color:#56607a}
+.tf-ph b{display:block;font-size:14px}
+.tf-ph small{color:#56607a}
+.tf-fields{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0}
+.tf-fields u{text-decoration:none;border-bottom:1px solid #9aa3bb;padding:0 6px 1px;font-weight:700}
+.tf-paper table{width:100%;border-collapse:collapse}
+.tf-paper th,.tf-paper td{border:1px solid #9aa3bb;padding:5px 6px;text-align:center;font-weight:700}
+.tf-paper thead th{background:#e6ecf5;font-size:11px}
+.tf-paper th:first-child{text-align:left}
+.tf-paper tbody th{font-weight:400}
+.tf-paper td.r{color:#b04a33}
+.tf-sign{display:flex;align-items:flex-end;gap:10px;margin-top:12px;color:#56607a}
+.tf-sign svg{width:120px;height:30px;fill:none;stroke:#16286a;stroke-width:1.6;stroke-linecap:round;border-bottom:1px solid #9aa3bb}
+@media(min-width:900px){
+  .tf-land{margin-top:-150px;gap:18px;padding-right:28px}
+  .tf-curve{margin-top:170px}
+}
+/* All features: ask for a feature that is not listed */
+.af.af-own{text-align:center;padding-bottom:72px}
+.af-own h2{margin-bottom:8px}
+.af-own p{margin:0 0 20px}
+/* The example form is a small sheet of A4 */
+.tf-paper{width:60%;max-width:300px;aspect-ratio:210/297;display:flex;flex-direction:column;padding:12px 12px 10px;font-size:9px}
+.tf-ph{gap:8px;padding-bottom:7px;border-bottom-width:1.5px}
+.tf-logo{width:46px;height:26px;font-size:6px}
+.tf-ph b{font-size:10.5px;line-height:1.2}
+.tf-ph small{font-size:8px}
+.tf-fields{gap:3px 12px;margin:7px 0}
+.tf-paper th,.tf-paper td{padding:3px 4px}
+.tf-paper thead th{font-size:8.5px}
+.tf-sign{margin-top:auto;gap:6px}
+.tf-sign svg{width:70px;height:18px}
+.tf-curve{width:30%;margin-top:60px}
+@media(min-width:900px){
+  .tf-paper{width:300px;padding:18px 18px 14px;font-size:10.5px}
+  .tf-ph b{font-size:13px}.tf-ph small{font-size:9.5px}
+  .tf-logo{width:60px;height:34px;font-size:7.5px}
+  .tf-paper th,.tf-paper td{padding:4px 6px}
+  .tf-paper thead th{font-size:10px}
+  .tf-sign svg{width:96px;height:24px}
+  .tf-land{margin-top:-230px}
+  .tf-curve{width:150px;margin-top:250px}
+}
