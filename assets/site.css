@@ -850,3 +850,10 @@ main > .block.ap-photos{background:none;padding-top:0;padding-bottom:20px}
 .lic-bands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .lic-vol .fine{margin:14px 0 0}
 @media(min-width:900px){.lic-vol{padding:28px 30px 24px}.lic-bands{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* Licence page: a photo beside the heading. */
+.lic-hero{display:grid;gap:26px;align-items:center}
+.lic-pic{margin:0}
+.lic-pic img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:16px;box-shadow:var(--sh-flat)}
+.lic-pic figcaption{margin-top:10px;font-size:15px;font-weight:700;color:var(--navy)}
+@media(min-width:900px){.lic-hero{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:56px}}
