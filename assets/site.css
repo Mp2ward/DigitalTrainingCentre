@@ -753,3 +753,19 @@ main > .lic-top + .block{background:none;padding-top:64px}
 .bk-chosen{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:0 0 6px;padding:10px 14px;border-left:4px solid var(--navy);background:#edf0f8;clear:both}
 .bk-chosen b{color:var(--navy)}
 .bk-frame{display:block;width:100%;height:60vh;border:0;clear:both}
+
+/* Home page: who it is for, and what large organisations get. */
+.sub-key,.end-key,.lic-key{font-weight:700;color:var(--navy)}
+.hero .sub-key{margin:-10px 0 24px;font-size:1.02rem;max-width:27em}
+.end .end-key{margin:-10px auto 24px}
+.lic-key{margin:14px 0 0;font-size:1.05rem}
+.ent{padding-top:44px;padding-bottom:56px}
+.ent-who{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none}
+.ent-who li{padding:8px 14px;border:1.5px solid #c5cbdc;border-radius:6px;font-size:14.5px;font-weight:600;color:var(--navy);background:#fff}
+.ent-grid{display:grid;gap:0 36px;margin:0;padding:0;list-style:none;border-top:2px solid var(--navy)}
+.ent-grid li{padding:20px 0 22px;border-bottom:1px solid var(--line)}
+.ent-grid h3{font-size:1.15rem;font-weight:800;letter-spacing:-.02em}
+.ent-grid p{margin:6px 0 0;font-size:15.5px;line-height:1.5}
+@media(min-width:700px){.ent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.ent-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sec.what{margin-top:0}
