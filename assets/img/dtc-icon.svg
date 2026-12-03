@@ -8,10 +8,13 @@
     <path d="M321 658 H231 L138 820 H227 Z" fill="#2B4AA8"/>
     <path d="M458 658 H368 L274 820 H364 Z" fill="#176330"/>
   </g>
-  <circle cx="91.3" cy="44.1" r="3.2" fill="#FFFFFF"/>
-  <circle cx="18.7" cy="77.9" r="3.2" fill="#FFFFFF"/>
-  <circle cx="38" cy="57" r="2.6" fill="#FFFFFF" opacity="0.7"/>
-  <circle cx="60" cy="71.8" r="2.6" fill="#FFFFFF" opacity="0.7"/>
-  <circle cx="82.2" cy="48.3" r="2.4" fill="#FFFFFF" opacity="0.5"/>
-  <circle cx="27.8" cy="73.7" r="2.4" fill="#FFFFFF" opacity="0.5"/>
+  <!-- The planets travel slowly round their orbits. -->
+  <g transform="rotate(-25 55 61)">
+    <circle r="3.2" fill="#FFFFFF"><animateMotion dur="18s" begin="0s" repeatCount="indefinite" path="M95,61 a40,11.5 0 1,1 -80,0 a40,11.5 0 1,1 80,0"/></circle>
+    <circle r="3.2" fill="#FFFFFF"><animateMotion dur="18s" begin="-9s" repeatCount="indefinite" path="M95,61 a40,11.5 0 1,1 -80,0 a40,11.5 0 1,1 80,0"/></circle>
+    <circle r="2.6" fill="#FFFFFF" opacity="0.7"><animateMotion dur="18s" begin="-5.2s" repeatCount="indefinite" path="M95,61 a40,11.5 0 1,1 -80,0 a40,11.5 0 1,1 80,0"/></circle>
+    <circle r="2.6" fill="#FFFFFF" opacity="0.7"><animateMotion dur="18s" begin="-13.4s" repeatCount="indefinite" path="M95,61 a40,11.5 0 1,1 -80,0 a40,11.5 0 1,1 80,0"/></circle>
+    <circle r="2.4" fill="#FFFFFF" opacity="0.5"><animateMotion dur="12s" begin="-1s" repeatCount="indefinite" path="M85,61 a30,8 0 1,1 -60,0 a30,8 0 1,1 60,0"/></circle>
+    <circle r="2.4" fill="#FFFFFF" opacity="0.5"><animateMotion dur="12s" begin="-7s" repeatCount="indefinite" path="M85,61 a30,8 0 1,1 -60,0 a30,8 0 1,1 60,0"/></circle>
+  </g>
 </svg>
