@@ -872,3 +872,49 @@ main > .block.ap-photos{background:none;padding-top:0;padding-bottom:20px}
 .el-pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .el-pics img{display:block;width:100%;height:100%;object-fit:cover;border-radius:14px;aspect-ratio:4/3}
 .el-pics .big{grid-column:1/-1;aspect-ratio:16/10}
+
+/* Phones: tighter gaps between sections, and a slimmer row of feature tabs. */
+@media(max-width:759px){
+  .head{padding:26px 0 24px;margin-bottom:30px}
+  .head h1{font-size:clamp(2rem,9vw,2.6rem)}
+  .block{padding-bottom:38px}
+  main > .block + .block{padding-top:36px;padding-bottom:40px}
+  .sec{padding:38px 0}
+  .sec.what{padding-top:34px;padding-bottom:38px}
+  .ent{padding-top:30px;padding-bottom:26px}
+  .feat{padding-bottom:34px}
+  .feat + .feat:not(.dark):not(.last) > .wrap{padding-top:34px}
+  .feat.dark{padding:40px 0;margin-bottom:34px}
+  .dark{padding:40px 0}
+  .next{padding:26px 0 34px}
+  .next a{min-height:54px;font-size:1.08rem;padding:0 24px}
+  .say{padding:38px 0 34px}
+  .gd-home{padding-top:38px;padding-bottom:8px}
+  .end{padding:38px 0 50px}
+  .lic-top{padding:34px 0 38px}
+  main > .lic-top + .block{padding-top:38px}
+  .st-list,.gd-list{padding-bottom:46px}
+  .st-cards{gap:30px}
+  .st-head{padding:24px 0 20px}
+  .st .prose{padding-bottom:48px}
+  .prose p,.prose li{font-size:17px;line-height:1.6}
+  .st .prose > p:first-of-type{font-size:18.5px}
+  .prose figure{margin:24px 0}
+  .split{gap:24px}
+  .af{padding-bottom:34px}
+  .clips-head{margin-top:32px}
+  .lic-contact{margin-top:28px}
+  footer{padding:28px 0 96px}
+  .subnav a{font-size:13px;padding:0 6px;min-height:34px}
+  .subnav ul{padding:3px 0;gap:0}
+}
+@media(max-width:380px){.subnav a{font-size:12.5px;padding:0 5px}}
+/* E-learning: on phones the two options sit behind a switch. */
+.el-switch{display:none}
+@media(max-width:859px){
+  .el-switch{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 0 16px;padding:4px;border:1.5px solid #c5cbdc;border-radius:10px;background:#fff}
+  .el-switch button{min-height:46px;border:0;border-radius:7px;background:none;color:var(--navy);font:700 14.5px/1.15 var(--font);cursor:pointer;padding:0 8px}
+  .el-switch button[aria-pressed=true]{background:var(--navy);color:#fff}
+  .el-two.tabs .el-way{display:none}
+  .el-two.tabs .el-way.on{display:block}
+}

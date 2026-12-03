@@ -27,6 +27,26 @@
     enquire();
     below();
     volumes();
+    // E-learning page: on a phone, a switch shows one of the two options at a time.
+    d.querySelectorAll('.el-two').forEach(function (two) {
+      var ways = [].slice.call(two.querySelectorAll('.el-way'));
+      if (ways.length !== 2) { return; }
+      var sw = d.createElement('div');
+      sw.className = 'el-switch'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Choose an option');
+      ['Connect what you use', 'Build your own'].forEach(function (t, i) {
+        var b = d.createElement('button');
+        b.type = 'button'; b.textContent = t;
+        b.addEventListener('click', function () { pickWay(i); });
+        sw.appendChild(b);
+      });
+      function pickWay(i) {
+        ways.forEach(function (w, n) { w.classList.toggle('on', n === i); });
+        [].forEach.call(sw.children, function (b, n) { b.setAttribute('aria-pressed', n === i ? 'true' : 'false'); });
+      }
+      two.parentNode.insertBefore(sw, two);
+      two.classList.add('tabs');
+      pickWay(0);
+    });
     // Soundboard clips: our own play button starts the video and then hands over to the normal controls.
     d.querySelectorAll('.clip').forEach(function (c) {
       var v = c.querySelector('video'), b = c.querySelector('.clip-play');
