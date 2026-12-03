@@ -768,3 +768,27 @@ main > .lic-top + .block{background:none;padding-top:64px}
 @media(min-width:700px){.ent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1000px){.ent-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .sec.what{margin-top:0}
+
+/* Feature pages: "In development" label, and the apprenticeship path as numbered steps. */
+.dev-tag{display:inline-block;margin:0 0 14px;padding:5px 12px;border:1.5px solid var(--navy);border-radius:6px;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);background:#fff}
+.ap-steps{display:grid;gap:0 36px;margin:0;padding:0;list-style:none;counter-reset:ap;border-top:2px solid var(--navy)}
+.ap-steps li{counter-increment:ap;position:relative;padding:20px 0 22px 54px;border-bottom:1px solid var(--line)}
+.ap-steps li::before{content:counter(ap);position:absolute;left:0;top:18px;font:800 1.9rem/1 var(--font);letter-spacing:-.04em;color:var(--navy)}
+.ap-steps h3{font-size:1.15rem;font-weight:800;letter-spacing:-.02em}
+.ap-steps p{margin:6px 0 0;font-size:15.5px;line-height:1.5}
+@media(min-width:800px){.ap-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Guides: a plain list of question headlines, on the Stories page and the home page. */
+.gd-list{padding:0 0 76px}
+.gd-list h2,.gd-top h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;letter-spacing:-.03em}
+.gd-lead{margin:8px 0 22px;color:var(--muted)}
+.gd-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;margin-bottom:18px}
+.gds{display:grid;gap:0 36px;margin:0;padding:0;list-style:none;border-top:2px solid var(--navy)}
+.gd{display:block;height:100%;padding:20px 0 20px;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none}
+.gd .st-kick{display:block;margin:0 0 6px}
+.gd h3{font-size:clamp(1.15rem,1.8vw,1.4rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;color:var(--navy)}
+.gd:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.gd p{margin:8px 0 0;font-size:15.5px;line-height:1.5}
+.gd .st-meta{display:block;margin:12px 0 0;padding:0;border:0}
+.gd-home{padding-top:0;padding-bottom:64px}
+@media(min-width:800px){.gds{grid-template-columns:repeat(3,minmax(0,1fr))}.gd-list .gds{grid-template-columns:repeat(2,minmax(0,1fr))}}
