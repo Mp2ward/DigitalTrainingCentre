@@ -936,3 +936,9 @@ main > .block.ap-photos{background:none;padding-top:0;padding-bottom:20px}
 .am-list b{color:var(--navy)}
 .am-list span{color:var(--muted);white-space:nowrap}
 @media(min-width:900px){.am-grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px}}
+/* Asset photos: four individual items, two across on a phone */
+.am-photos{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px}
+.am-photos .shot{margin:0}
+.ap-photos .am-photos .shot img{border:1px solid var(--line)}
+.am-photos figcaption{font-size:14px}
+@media(min-width:900px){.am-photos{grid-template-columns:repeat(4,1fr);gap:22px}}

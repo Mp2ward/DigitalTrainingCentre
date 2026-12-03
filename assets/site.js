@@ -85,7 +85,7 @@
   }
 
   // Features page: the tab for the area on screen is highlighted as the page scrolls, starting with the
-  // first. Here a tab scrolls to its area; each area has its own link to the page with more screens.
+  // first. A tab still opens that area's own page.
   function spy() {
     var secs = [].slice.call(d.querySelectorAll('main > section.feat[id]'));
     var nav = d.querySelector('.subnav');
@@ -110,9 +110,6 @@
       now = id;
       order.forEach(function (k) { if (k === id) { tabs[k].setAttribute('aria-current', 'true'); } else { tabs[k].removeAttribute('aria-current'); } });
     }
-    order.forEach(function (k) {
-      tabs[k].addEventListener('click', function (e) { e.preventDefault(); d.getElementById(k).scrollIntoView({ block: 'start' }); });
-    });
     window.addEventListener('scroll', set, { passive: true });
     window.addEventListener('resize', set);
     set();
