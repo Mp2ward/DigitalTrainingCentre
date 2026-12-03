@@ -811,3 +811,5 @@ main > .lic-top + .block{background:none;padding-top:64px}
 .tiles.compact li,.tiles.compact li:nth-child(n+5),.tiles.compact li:last-child{grid-column:auto}
 .ent h2{margin-bottom:10px}
 .end{padding-top:56px}
+.ap-photos .shot img{aspect-ratio:4/3;object-fit:cover;border-radius:6px;border:0}
+main > .block.ap-photos{background:none;padding-top:0;padding-bottom:20px}
