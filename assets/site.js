@@ -18,6 +18,7 @@
 
     // "Book a demo" opens the day and time picker (see demo() below).
     d.querySelectorAll('[data-demo]').forEach(function (b) { b.addEventListener('click', function () { demo(b); }); });
+    d.querySelectorAll('[data-message]').forEach(function (b) { b.addEventListener('click', function () { demo(b, true); }); });
 
     d.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') { return; }
@@ -28,6 +29,7 @@
     below();
     volumes();
     spy();
+    panes();
     // E-learning page: on a phone, a switch shows one of the two options at a time.
     d.querySelectorAll('.el-two').forEach(function (two) {
       var ways = [].slice.call(two.querySelectorAll('.el-way'));
@@ -82,6 +84,39 @@
   function enquire() {
     var form = d.querySelector('.lic-form');
     if (form && location.hash === '#enquiry') { setTimeout(function () { form.scrollIntoView({ block: 'start' }); }, 60); }
+  }
+
+  // A page with "jump" boxes under its heading shows one part at a time: the part for the chosen box.
+  // Everything between one part's section and the next belongs to that part.
+  function panes() {
+    var jump = d.querySelector('main .jump'), main = d.getElementById('main');
+    if (!jump || !main) { return; }
+    var links = [].slice.call(jump.querySelectorAll('a[href^="#"]')), ids = links.map(function (a) { return a.getAttribute('href').slice(1); });
+    if (ids.length < 2) { return; }
+    var groups = {}, cur = ids[0], on = false;
+    [].forEach.call(main.children, function (el) {
+      if (el.contains(jump)) { on = true; return; }
+      if (!on || el.querySelector('.next')) { on = on && !el.querySelector('.next'); return; }
+      if (ids.indexOf(el.id) >= 0) { cur = el.id; }
+      (groups[cur] = groups[cur] || []).push(el);
+    });
+    function show(id) {
+      ids.forEach(function (k, n) {
+        (groups[k] || []).forEach(function (el) { el.hidden = k !== id; });
+        if (k === id) { links[n].setAttribute('aria-current', 'true'); } else { links[n].removeAttribute('aria-current'); }
+      });
+    }
+    function fromHash() { var h = location.hash.slice(1); return ids.indexOf(h) >= 0 ? h : ''; }
+    links.forEach(function (a, n) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault(); show(ids[n]);
+        try { history.replaceState(null, '', '#' + ids[n]); } catch (err) { /* the address stays as it was */ }
+      });
+    });
+    window.addEventListener('hashchange', function () { var h = fromHash(); if (h) { show(h); jump.scrollIntoView({ block: 'center' }); } });
+    var first = fromHash();
+    show(first || ids[0]);
+    if (first) { window.scrollTo(0, 0); }
   }
 
   // Features page: the tab for the area on screen is highlighted as the page scrolls, starting with the
@@ -145,7 +180,7 @@
     } catch (e) { var n = new Date(); o = { year: n.getFullYear(), month: n.getMonth() + 1, day: n.getDate(), hour: n.getHours(), minute: n.getMinutes() }; }
     return o;
   }
-  function demo(from) {
+  function demo(from, ask) {              // ask: open straight on the message form, no day and time
     var dlg = d.createElement('dialog');
     if (!dlg.showModal) { location.href = 'licence.html#enquiry'; return; }
     dlg.className = 'bk'; dlg.setAttribute('aria-labelledby', 'bk-title');
@@ -194,7 +229,7 @@
     });
     dlg.addEventListener('close', function () { window.removeEventListener('message', onMsg); dlg.remove(); if (from && from.focus) { from.focus(); } });
     window.addEventListener('message', onMsg);
-    pickView();
+    if (ask) { formView(''); } else { pickView(); }
     d.body.appendChild(dlg);
     dlg.showModal();
   }
