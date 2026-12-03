@@ -760,8 +760,7 @@ main > .lic-top + .block{background:none;padding-top:64px}
 .end .end-key{margin:-10px auto 24px}
 .lic-key{margin:14px 0 0;font-size:1.05rem}
 .ent{padding-top:44px;padding-bottom:56px}
-.ent-who{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none}
-.ent-who li{padding:8px 14px;border:1.5px solid #c5cbdc;border-radius:6px;font-size:14.5px;font-weight:600;color:var(--navy);background:#fff}
+.ent-who{margin:0 0 30px;max-width:44em;font-size:1.05rem;line-height:1.55;color:var(--text)}
 .ent-grid{display:grid;gap:0 36px;margin:0;padding:0;list-style:none;border-top:2px solid var(--navy)}
 .ent-grid li{padding:20px 0 22px;border-bottom:1px solid var(--line)}
 .ent-grid h3{font-size:1.15rem;font-weight:800;letter-spacing:-.02em}
