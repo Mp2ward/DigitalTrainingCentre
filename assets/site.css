@@ -792,3 +792,22 @@ main > .lic-top + .block{background:none;padding-top:64px}
 .gd .st-meta{display:block;margin:12px 0 0;padding:0;border:0}
 .gd-home{padding-top:0;padding-bottom:64px}
 @media(min-width:800px){.gds{grid-template-columns:repeat(3,minmax(0,1fr))}.gd-list .gds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Home page tidy: the seven areas as one compact row of small tiles. */
+.sec.what{padding-top:44px;padding-bottom:48px;margin-top:0}
+.sec.what h2{font-size:clamp(1.4rem,2.4vw,1.8rem);margin-bottom:18px}
+.tiles.compact{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tiles.compact li:last-child{grid-column:auto}
+.tiles.compact .tile{flex-direction:row;align-items:center;gap:12px;min-height:0;padding:12px 14px;border-radius:14px}
+.tiles.compact .tile i{width:40px;height:40px;border-radius:11px}
+.tiles.compact .tile svg{width:21px;height:21px}
+.tiles.compact .tile b{font-size:1rem}
+.tiles.compact .tile span{display:none}
+@media(min-width:700px){.tiles.compact{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1100px){.tiles.compact{grid-template-columns:repeat(7,minmax(0,1fr))}.tiles.compact .tile{flex-direction:column;align-items:flex-start;gap:10px;padding:14px}}
+.ent{padding-bottom:36px}
+.gd-home{padding-top:56px;padding-bottom:20px}
+.say{margin-bottom:0}
+.tiles.compact li,.tiles.compact li:nth-child(n+5),.tiles.compact li:last-child{grid-column:auto}
+.ent h2{margin-bottom:10px}
+.end{padding-top:56px}
