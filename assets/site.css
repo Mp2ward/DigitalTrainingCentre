@@ -840,3 +840,13 @@ main > .block.ap-photos{background:none;padding-top:0;padding-bottom:20px}
 .cust-bab img{max-height:40px}
 .cust-bab span{font-size:13.5px;font-weight:700;color:var(--navy);text-align:center;line-height:1.2}
 @media(min-width:700px){.cust-row .cust-track{grid-template-columns:repeat(3,minmax(0,1fr));max-width:980px}.cust-row .cust-track li.cust-bab{grid-column:auto;height:108px;padding:14px 20px}}
+
+/* Licence page: "from" before the set-up fee, and the instructor band picker above the enquiry form. */
+.price .from{font-style:normal;font-size:1rem;font-weight:600;letter-spacing:0;color:var(--muted);margin-right:4px}
+.lic-side{display:grid;gap:16px;min-width:0}
+.lic-vol{border:1.5px solid #c5cbdc;border-radius:22px;padding:24px 22px 20px;background:#fff;box-shadow:var(--sh-flat)}
+.lic-vol h2{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;letter-spacing:-.03em}
+.lic-vol p{margin:8px 0 14px}
+.lic-bands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lic-vol .fine{margin:14px 0 0}
+@media(min-width:900px){.lic-vol{padding:28px 30px 24px}.lic-bands{grid-template-columns:repeat(5,minmax(0,1fr))}}

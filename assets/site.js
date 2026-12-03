@@ -26,6 +26,7 @@
 
     enquire();
     below();
+    volumes();
     // Soundboard clips: our own play button starts the video and then hands over to the normal controls.
     d.querySelectorAll('.clip').forEach(function (c) {
       var v = c.querySelector('video'), b = c.querySelector('.clip-play');
@@ -60,6 +61,24 @@
   function enquire() {
     var form = d.querySelector('.lic-form');
     if (form && location.hash === '#enquiry') { setTimeout(function () { form.scrollIntoView({ block: 'start' }); }, 60); }
+  }
+
+  // Licence page: choosing a band of instructors starts the enquiry form's message with it.
+  function volumes() {
+    var box = d.querySelector('[data-vol]');
+    if (!box) { return; }
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-band]');
+      if (!b) { return; }
+      box.querySelectorAll('[data-band]').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      var msg = 'Quote request. Instructors and educators: ' + b.getAttribute('data-band');
+      var tries = 0;
+      (function set() {
+        var f = d.querySelector('.lic-embed iframe');
+        if (f) { f.src = formUrl(msg); box.querySelector('[data-vol-note]').textContent = 'Added to your enquiry: ' + b.getAttribute('data-band') + ' instructors and educators. Add your details below.'; }
+        else if (tries++ < 10) { setTimeout(set, 500); }
+      })();
+    });
   }
 
   // Book a demo: pick a working day and a time (UK time, at least four hours from now), then fill in the
