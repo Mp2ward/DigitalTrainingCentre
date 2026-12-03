@@ -27,6 +27,7 @@
     enquire();
     below();
     volumes();
+    spy();
     // E-learning page: on a phone, a switch shows one of the two options at a time.
     d.querySelectorAll('.el-two').forEach(function (two) {
       var ways = [].slice.call(two.querySelectorAll('.el-way'));
@@ -81,6 +82,40 @@
   function enquire() {
     var form = d.querySelector('.lic-form');
     if (form && location.hash === '#enquiry') { setTimeout(function () { form.scrollIntoView({ block: 'start' }); }, 60); }
+  }
+
+  // Features page: the tab for the area on screen is highlighted as the page scrolls, starting with the
+  // first. Here a tab scrolls to its area; each area has its own link to the page with more screens.
+  function spy() {
+    var secs = [].slice.call(d.querySelectorAll('main > section.feat[id]'));
+    var nav = d.querySelector('.subnav');
+    if (secs.length < 2 || !nav) { return; }
+    var tabs = {}, order = [];
+    [].forEach.call(nav.querySelectorAll('a'), function (a) {
+      var id = (a.getAttribute('href') || '').replace('.html', '');
+      if (d.getElementById(id)) { tabs[id] = a; order.push(id); }
+    });
+    if (!order.length) { return; }
+    function tabFor(sec) {                       // an area without its own tab uses the one before it
+      for (var i = secs.indexOf(sec); i >= 0; i--) { if (tabs[secs[i].id]) { return secs[i].id; } }
+      return order[0];
+    }
+    var now = '';
+    function set() {
+      var line = (parseInt(getComputedStyle(d.documentElement).getPropertyValue('--hdr-h'), 10) || 64) + nav.offsetHeight + 60;
+      var cur = secs[0];
+      secs.forEach(function (s) { if (s.getBoundingClientRect().top <= line) { cur = s; } });
+      var id = tabFor(cur);
+      if (id === now) { return; }
+      now = id;
+      order.forEach(function (k) { if (k === id) { tabs[k].setAttribute('aria-current', 'true'); } else { tabs[k].removeAttribute('aria-current'); } });
+    }
+    order.forEach(function (k) {
+      tabs[k].addEventListener('click', function (e) { e.preventDefault(); d.getElementById(k).scrollIntoView({ block: 'start' }); });
+    });
+    window.addEventListener('scroll', set, { passive: true });
+    window.addEventListener('resize', set);
+    set();
   }
 
   // Licence page: choosing a band of instructors starts the enquiry form's message with it.
