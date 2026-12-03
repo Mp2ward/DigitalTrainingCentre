@@ -821,3 +821,22 @@ main > .block.ap-photos{background:none;padding-top:0;padding-bottom:20px}
 .tile.tile-all svg{stroke:#fff}
 .tile.tile-all:hover{background:#16286a}
 @media(min-width:1100px){.tiles.compact{grid-template-columns:repeat(8,minmax(0,1fr))}.tiles.compact .tile b{font-size:.95rem}}
+
+/* Licensed customers: a fourth tile for a customer being onboarded, with a moving progress bar. */
+.cust-row .cust-track{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cust-row .cust-track li,.cust-row .cust-track li.cust-name{height:96px}
+.cust-prog em{font-style:normal;font-size:clamp(11px,2.6vw,13.5px);color:var(--muted);line-height:1.2}
+.cust-row .cust-name.cust-prog b{font-size:clamp(.82rem,2.6vw,1.05rem)}
+.cust-bar{display:block;position:relative;align-self:stretch;height:5px;margin-top:6px;border-radius:3px;background:#dfe5f5;overflow:hidden}
+.cust-bar::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;border-radius:3px;background:var(--navy);animation:custbar 2.4s ease-in-out infinite}
+@keyframes custbar{0%{transform:translateX(-100%)}100%{transform:translateX(265%)}}
+@media(min-width:700px){.cust-row .cust-track{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}.cust-row .cust-track li,.cust-row .cust-track li.cust-name{height:108px;padding:16px 20px}}
+@media (prefers-reduced-motion:reduce){.cust-bar::after{animation:none;width:60%}}
+.cust-bar{flex:none;min-height:5px;width:100%}
+
+/* Licensed customers: three tiles. Babcock carries the London Fire Brigade line. */
+.cust h2{margin-bottom:14px}
+.cust-row .cust-track li.cust-bab{grid-column:1/-1;flex-direction:column;gap:8px;height:auto;padding:16px 18px}
+.cust-bab img{max-height:40px}
+.cust-bab span{font-size:13.5px;font-weight:700;color:var(--navy);text-align:center;line-height:1.2}
+@media(min-width:700px){.cust-row .cust-track{grid-template-columns:repeat(3,minmax(0,1fr));max-width:980px}.cust-row .cust-track li.cust-bab{grid-column:auto;height:108px;padding:14px 20px}}
