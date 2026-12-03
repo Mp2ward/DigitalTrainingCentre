@@ -1014,3 +1014,17 @@ main > .block.pp-sec{padding-bottom:0}
   .tf-land{margin-top:-230px}
   .tf-curve{width:150px;margin-top:250px}
 }
+/* Guides: who wrote it */
+.gd{display:flex;flex-direction:column}
+.gd-by{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:auto;padding-top:14px;font-size:14px;font-weight:700;color:var(--navy)}
+.gd-by img{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);object-fit:cover;object-position:50% 20%;background:#fff}
+.by{display:flex;gap:16px;align-items:center;margin-top:40px;padding:18px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.by img{flex:none;width:84px;height:84px;border-radius:50%;border:1px solid var(--line);object-fit:cover;object-position:50% 20%;background:#fff}
+.by p{margin:0}
+.by-name{font-weight:800;color:var(--navy);font-size:1.05rem}
+.by-name span{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+.by-mail{margin:2px 0 10px!important;font-size:14.5px;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+.by + .st-end{margin-top:28px}
+@media(max-width:480px){.by{gap:12px;padding:16px 14px}.by img{width:64px;height:64px}.by-mail{font-size:13px}}
+.by p.by-mail{font-size:14px;line-height:1.4}
+@media(max-width:480px){.by p.by-mail{font-size:12.5px}}
