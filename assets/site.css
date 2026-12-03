@@ -918,3 +918,21 @@ main > .block.ap-photos{background:none;padding-top:0;padding-bottom:20px}
   .el-two.tabs .el-way{display:none}
   .el-two.tabs .el-way.on{display:block}
 }
+
+/* Jump links as four squared boxes: two by two on a phone, four in a row on wider screens. */
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px;border:0}
+.jump a{justify-content:center;text-align:center;min-height:48px;padding:0 10px;border:1.5px solid #c5cbdc;border-radius:6px;background:#fff;font-size:15px}
+.jump a:hover{border-color:var(--navy);text-decoration:none}
+@media(min-width:700px){.jump{grid-template-columns:repeat(4,minmax(0,1fr));max-width:760px}}
+
+/* Asset management page: an example map with a list of locations beside it. */
+.am-grid{display:grid;gap:16px;align-items:stretch}
+.am-fig{margin:0}
+.am-svg{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #cfd5e3}
+.am-fig figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
+.am-list{margin:0;padding:6px 18px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh-flat)}
+.am-list li{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.am-list li:last-child{border-bottom:0}
+.am-list b{color:var(--navy)}
+.am-list span{color:var(--muted);white-space:nowrap}
+@media(min-width:900px){.am-grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px}}
