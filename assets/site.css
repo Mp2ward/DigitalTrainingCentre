@@ -1028,3 +1028,13 @@ main > .block.pp-sec{padding-bottom:0}
 @media(max-width:480px){.by{gap:12px;padding:16px 14px}.by img{width:64px;height:64px}.by-mail{font-size:13px}}
 .by p.by-mail{font-size:14px;line-height:1.4}
 @media(max-width:480px){.by p.by-mail{font-size:12.5px}}
+/* Feedback tiles are smaller on a phone */
+@media(max-width:700px){
+  .say-track{gap:12px}
+  .say-track li{width:min(62vw,236px)}
+  .say blockquote{padding:14px 14px 13px;border-radius:14px}
+  .say .stars{font-size:14px}
+  .say blockquote p{margin-bottom:12px;font-size:.9rem;line-height:1.4}
+  .say blockquote b{font-size:14px}
+  .say blockquote footer{font-size:12.5px}
+}
