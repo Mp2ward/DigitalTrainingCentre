@@ -324,7 +324,9 @@ dialog.panel::backdrop{background:rgba(8,12,30,.6)}
 @media(min-width:980px){.story-grid{grid-template-columns:minmax(0,680px) minmax(0,1fr);gap:72px;align-items:start}.story-side{position:sticky;top:96px}}
 
 /* motion: sections rise a few pixels once. Only switched on by the script, so nothing is hidden without it. */
-.rv{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
+.rv.rv-l{transform:translateX(-28px)}
+.rv.rv-pop{transform:scale(.9) translateY(10px);transition-duration:.5s;transition-timing-function:cubic-bezier(.2,.9,.3,1.25)}
 .rv.in{opacity:1;transform:none}
 
 @media (prefers-reduced-motion: reduce){.rv{opacity:1!important;transform:none!important}.laptop,.phone,.stage .far{transform:none!important}*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
@@ -1056,3 +1058,16 @@ main > .block.pp-sec{padding-bottom:0}
 .st-pic.st-whole{position:relative}
 .st-pic.st-whole img{object-position:50% 62%}
 .st-tag{position:absolute;left:10px;bottom:10px;padding:5px 9px;border-radius:6px;background:#fff;color:var(--navy);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+/* The top of each page arrives in order: heading, text, buttons, picture */
+@keyframes arrive{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+@keyframes arrive-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero h1,.head h1{animation:arrive .7s cubic-bezier(.2,.7,.2,1) both}
+.hero .sub,.head .intro{animation:arrive .7s .12s cubic-bezier(.2,.7,.2,1) both}
+.hero .sub-key{animation:arrive .7s .22s cubic-bezier(.2,.7,.2,1) both}
+.hero .btns,.head .jump,.head .btn{animation:arrive .7s .32s cubic-bezier(.2,.7,.2,1) both}
+.hero .stage{animation:arrive-up .9s .2s cubic-bezier(.2,.7,.2,1) both}
+.st-head h1{animation:arrive .7s cubic-bezier(.2,.7,.2,1) both}
+.st-head .st-stand{animation:arrive .7s .12s cubic-bezier(.2,.7,.2,1) both}
+/* Home: one button, centred under the picture */
+.hero-go{margin:26px 0 0;text-align:center;animation:arrive-up .8s .4s cubic-bezier(.2,.7,.2,1) both}
+.hero-go .btn{min-width:210px}

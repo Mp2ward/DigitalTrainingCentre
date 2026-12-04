@@ -602,15 +602,35 @@
     var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (calm) { return; }
 
-    // Sections rise a few pixels, once, when they come into view.
+    // As the page scrolls, once each: text slides in from the left, pictures rise, and tiles and
+    // cards pop in one after another. Only things below the first screen are held back, so
+    // nothing the visitor lands on is ever hidden.
     if ('IntersectionObserver' in window) {
+      var KINDS = [
+        ['rv-pop', '.fcards > li, .tiles > li, .af-grid > li, .am-photos > figure, .grid3 > figure, .grid2 > figure, .st-cards > li, .gds > li, .lic-flip, .rowpair, .by, .clip'],
+        ['rv-l', 'h2, h2 + p, .items > li, .ent-grid > li, .el-ways p, .lic-contact p, .af-own p, .prose > p'],
+        ['rv-up', 'figure.shot, .widephoto, .pp-fig, .tf-stage, .lic-vol, .lic-form, .say-run, .phones, .next, .st-end, .mn-frame, .sb']
+      ];
       var io = new IntersectionObserver(function (entries) {
+        var turn = new Map();
         entries.forEach(function (en) {
-          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+          if (!en.isIntersecting) { return; }
+          var el = en.target, n = turn.get(el.parentNode) || 0;
+          turn.set(el.parentNode, n + 1);
+          el.style.transitionDelay = Math.min(n, 7) * (el.classList.contains('rv-pop') ? 110 : 70) + 'ms';
+          el.classList.add('in'); io.unobserve(el);
+          el.addEventListener('transitionend', function done(e) {
+            if (e.target === el) { el.classList.remove('rv', 'rv-pop', 'rv-l', 'rv-up', 'in'); el.style.transitionDelay = ''; el.removeEventListener('transitionend', done); }
+          });
         });
-      }, { rootMargin: '0px 0px -8% 0px' });
-      d.querySelectorAll('main > section:not(.hero):not(.head), main .rowpair, main > .block, main > .wrap > .next').forEach(function (el) {
-        if (el.getBoundingClientRect().top > window.innerHeight * 0.9) { el.classList.add('rv'); io.observe(el); }
+      }, { rootMargin: '0px 0px -6% 0px' });
+      var main = d.getElementById('main');
+      KINDS.forEach(function (kind) {
+        if (!main) { return; }
+        [].forEach.call(main.querySelectorAll(kind[1]), function (el) {
+          if (el.closest('.hero, .head, .rv, dialog') || el.querySelector('.rv')) { return; }
+          if (el.getBoundingClientRect().top > window.innerHeight * 0.92) { el.classList.add('rv', kind[0]); io.observe(el); }
+        });
       });
     }
 
