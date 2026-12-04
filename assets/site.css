@@ -1040,3 +1040,15 @@ main > .block.pp-sec{padding-bottom:0}
 }
 /* Home: the "built for" heading and line sit in the middle */
 .ent h2,.ent-who{text-align:center;margin-left:auto;margin-right:auto}
+.lic-flip .lf-more{align-self:flex-end;text-align:right}
+/* Home: a small tick list inside the Training matrix picture */
+.fcard-pic.fc-has{position:relative;container-type:inline-size}
+.fc-ticks{position:absolute;right:4%;top:50%;transform:translateY(-50%);width:54%;margin:0;padding:3cqw 4cqw;list-style:none;background:#fff;border-radius:6px;box-shadow:0 6px 16px rgba(13,27,76,.2)}
+.fc-ticks li{display:flex;align-items:center;gap:2.4cqw;padding:1.6cqw 0;border-top:1px solid var(--line);font-size:4.6cqw;font-weight:700;line-height:1.15;color:var(--navy);white-space:nowrap}
+.fc-ticks li:first-child{border-top:0}
+.fc-ticks li::before{content:"";flex:none;width:5.4cqw;height:5.4cqw;border-radius:50%;background:#1f8a5b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/66% no-repeat}
+.fc-ticks{width:58%;right:3%;padding:2.6cqw 3.2cqw}
+.fc-ticks li{font-size:4.1cqw;gap:2cqw}
+.fc-ticks li::before{width:5cqw;height:5cqw}
+/* Home: the middle "built for" point reads from the right */
+@media(max-width:899px){.ent-grid li:nth-child(2){text-align:right}}
