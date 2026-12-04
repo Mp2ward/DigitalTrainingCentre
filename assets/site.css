@@ -1038,3 +1038,5 @@ main > .block.pp-sec{padding-bottom:0}
   .say blockquote b{font-size:14px}
   .say blockquote footer{font-size:12.5px}
 }
+/* Home: the "built for" heading and line sit in the middle */
+.ent h2,.ent-who{text-align:center;margin-left:auto;margin-right:auto}
