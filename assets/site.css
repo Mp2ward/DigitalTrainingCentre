@@ -1057,7 +1057,7 @@ main > .block.pp-sec{padding-bottom:0}
 .fc-ticks li{font-size:4.1cqw;gap:2cqw}
 .fc-ticks li::before{width:5cqw;height:5cqw}
 /* Home: the middle "built for" point reads from the right */
-@media(max-width:899px){.ent-grid li:nth-child(2){text-align:right}}
+@media(max-width:899px){.ent .ent-grid li:nth-child(2){text-align:right}}
 /* A story tile that shows its whole photograph */
 .st-pic.st-whole{position:relative}
 .st-pic.st-whole img{object-position:50% 62%}
