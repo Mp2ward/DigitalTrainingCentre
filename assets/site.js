@@ -15,6 +15,8 @@
         setMenu(btn.getAttribute('aria-expanded') !== 'true');
       });
     }
+    // A menu link to a place on the page already open (Contact on the Licence page) closes the menu.
+    if (nav) { nav.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a') && btn) { setMenu(false); } }); }
 
     // "Book a demo" opens the day and time picker (see demo() below).
     d.querySelectorAll('[data-demo]').forEach(function (b) { b.addEventListener('click', function () { demo(b); }); });
@@ -83,6 +85,8 @@
   function enquire() {
     var form = d.querySelector('.lic-form');
     if (form && location.hash === '#enquiry') { setTimeout(function () { form.scrollIntoView({ block: 'start' }); }, 60); }
+    var contact = d.getElementById('contact');
+    if (contact && location.hash === '#contact') { setTimeout(function () { contact.scrollIntoView({ block: 'start' }); }, 60); }
   }
 
   // A page with "jump" boxes under its heading shows one part at a time: the part for the chosen box.
