@@ -140,9 +140,9 @@
     });
   }
 
-  // Book a demo: pick a working day and a time (UK time, at least four hours from now), then fill in the
-  // platform's enquiry form, which starts with the chosen time. It is a request: we confirm by email.
-  var NOTICE = 4 * 60, HOURS = [9, 10, 11, 12, 13, 14, 15, 16];
+  // Book a demo: pick any day and a time between 08:00 and 18:00 (UK time, at least four hours from now), then fill
+  // in the platform's enquiry form, which starts with the chosen time. It is a request: we confirm by email.
+  var NOTICE = 4 * 60, HOURS = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
   var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function ukNow() {
     var o = {};
@@ -157,16 +157,15 @@
     if (!dlg.showModal) { location.href = 'licence.html#enquiry'; return; }
     dlg.className = 'bk'; dlg.setAttribute('aria-labelledby', 'bk-title');
     var now = ukNow(), nowMin = (now.hour % 24) * 60 + now.minute, days = [], day = null, hour = null;
-    for (var i = 0; days.length < 8 && i < 21; i++) {
+    for (var i = 0; days.length < 14 && i < 21; i++) {
       var t = new Date(Date.UTC(now.year, now.month - 1, now.day + i));
-      if (t.getUTCDay() === 0 || t.getUTCDay() === 6) { continue; }
       var open = HOURS.filter(function (h) { return i * 1440 + h * 60 - nowMin >= NOTICE; });
       if (open.length) { days.push({ i: i, open: open, label: DAYS[t.getUTCDay()] + ' ' + t.getUTCDate() + ' ' + MONTHS[t.getUTCMonth()], full: DAYS[t.getUTCDay()] + ' ' + t.getUTCDate() + ' ' + MONTHS[t.getUTCMonth()] + ' ' + t.getUTCFullYear() }); }
     }
     function two(n) { return (n < 10 ? '0' : '') + n; }
     function pickView() {
       var h = '<button type="button" class="bk-x" data-x aria-label="Close">Close</button><h2 id="bk-title">Book a demo</h2>' +
-        '<p class="bk-lead">Choose a day and a time. We will confirm by email. Times are UK time.</p>' +
+        '<p class="bk-lead"><b>Free, no obligation demo before you buy.</b> Choose any day and a time between 08:00 and 18:00 (UK time). We will confirm by email.</p>' +
         '<p class="bk-cap" id="bk-d">Day</p><div class="bk-days" role="group" aria-labelledby="bk-d">';
       days.forEach(function (x, n) { h += '<button type="button" class="bk-b" data-day="' + n + '" aria-pressed="' + (day === n ? 'true' : 'false') + '">' + x.label + '</button>'; });
       h += '</div><p class="bk-cap" id="bk-t">Time</p><div class="bk-times" role="group" aria-labelledby="bk-t">';
