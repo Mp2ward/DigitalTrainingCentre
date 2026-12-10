@@ -83,6 +83,21 @@
   }
   // The Licence page has the form in the page itself: a link to #enquiry or #contact scrolls to it.
   function enquire() {
+    // The form itself: loaded straight away (not "lazy"), because some in-app browsers, such as
+    // Facebook's, never load a lazy frame and leave an empty box. It tells us its height.
+    var here = d.querySelector('[data-enquiry-here]');
+    if (here) {
+      var fr = d.createElement('iframe');
+      fr.title = 'Get in touch'; fr.src = formUrl(''); fr.style.height = '640px';
+      fr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      here.appendChild(fr);
+      window.addEventListener('message', function (e) {
+        var f = d.querySelector('.lic-embed iframe');
+        if (!f || e.source !== f.contentWindow || e.origin !== APP || !e.data || e.data.type !== 'dtc-enquiry:height') { return; }
+        var h = Number(e.data.height);
+        if (isFinite(h)) { f.style.height = Math.max(120, Math.min(6000, Math.round(h))) + 'px'; }
+      });
+    }
     var form = d.querySelector('.lic-form');
     if (form && location.hash === '#enquiry') { setTimeout(function () { form.scrollIntoView({ block: 'start' }); }, 60); }
     var contact = d.getElementById('contact');

@@ -1093,3 +1093,4 @@ main > .block.pp-sec{padding-bottom:0}
 .ticklist li:first-child{border-top:0}
 .ticklist li::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:#1f8a5b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/66% no-repeat}
 @media(min-width:860px){.suite{grid-template-columns:1fr 1fr;gap:40px;padding:36px 40px}}
+.lic-open{margin:8px 4px 0;font-size:14px;color:var(--muted)}
