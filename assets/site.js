@@ -78,6 +78,8 @@
   // The platform's own enquiry form. FORM is the public key in the form's link, not a secret.
   var FORM = 'b412e83882a554de564fa7e4296cf787f9bbef718f5e9d5f';
   var APP = 'https://digitaltrainingcentre.app';
+  // Facebook, Instagram and LinkedIn's own browsers can leave an embedded form blank: there, open it as a page.
+  var IN_APP = /FBAN|FBAV|FB_IAB|Instagram|LinkedInApp/i.test(navigator.userAgent || '');
   function formUrl(message) {
     return APP + '/enq/' + FORM + '?embed=1&p=' + encodeURIComponent(location.origin + location.pathname) + (message ? '&m=' + encodeURIComponent(message) : '');
   }
@@ -86,6 +88,15 @@
     // The form itself: loaded straight away (not "lazy"), because some in-app browsers, such as
     // Facebook's, never load a lazy frame and leave an empty box. It tells us its height.
     var here = d.querySelector('[data-enquiry-here]');
+    // Inside the Facebook, Instagram or LinkedIn app the embedded form can stay blank, so there it is a
+    // button that opens the same form on its own page.
+    if (here && IN_APP) {
+      here.parentNode.classList.remove('lic-embed');
+      here.innerHTML = '<h2>Get in touch</h2><p>Tell us about your organisation and what you would like: a demo, or a licence. We will reply by email.</p>' +
+        '<p><a class="btn" href="' + formUrl('').replace('embed=1&', '') + '" target="_blank" rel="noopener">Open the enquiry form</a></p>';
+      var alt = d.querySelector('.lic-open'); if (alt) { alt.remove(); }
+      here = null;
+    }
     if (here) {
       var fr = d.createElement('iframe');
       fr.title = 'Get in touch'; fr.src = formUrl(''); fr.style.height = '640px';
@@ -148,7 +159,8 @@
       var msg = 'Quote request. Instructors and educators: ' + b.getAttribute('data-band');
       var tries = 0;
       (function set() {
-        var f = d.querySelector('.lic-embed iframe');
+        var f = d.querySelector('.lic-embed iframe'), a = d.querySelector('[data-enquiry-here] a.btn');
+        if (a) { a.href = formUrl(msg).replace('embed=1&', ''); return; }
         if (f) { f.src = formUrl(msg); box.querySelector('[data-vol-note]').textContent = 'Added to your enquiry: ' + b.getAttribute('data-band') + ' instructors and educators. Add your details below.'; }
         else if (tries++ < 10) { setTimeout(set, 500); }
       })();
@@ -194,6 +206,13 @@
       dlg.innerHTML = h;
     }
     function formView(message, plain) {      // plain: a message with no day and time to go back and change
+      if (IN_APP) {
+        dlg.innerHTML = '<button type="button" class="bk-x" data-x aria-label="Close">Close</button>' +
+          (message && !plain ? '<p class="bk-chosen"><b>' + message.replace('Demo requested: ', '') + '</b><button type="button" class="bk-link" data-back>Change</button></p>' : '<h2 id="bk-title">Ask a question</h2>') +
+          '<p class="bk-lead">Add your details on the next page and we will confirm by email.</p>' +
+          '<div class="bk-acts"><a class="btn" href="' + formUrl(message).replace('embed=1&', '') + '" target="_blank" rel="noopener">Continue to your details</a></div>';
+        return;
+      }
       dlg.innerHTML = '<button type="button" class="bk-x" data-x aria-label="Close">Close</button>' +
         (message && !plain ? '<p class="bk-chosen"><b>' + message.replace('Demo requested: ', '') + '</b><button type="button" class="bk-link" data-back>Change</button></p>' : '') +
         '<iframe class="bk-frame" title="Your details" src="' + formUrl(message) + '"></iframe>';
