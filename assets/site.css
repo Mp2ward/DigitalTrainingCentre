@@ -487,7 +487,7 @@ button.pl-tile:hover{background:var(--ground);transform:translateY(-1px)}
 .clip-v{position:relative;background:#000}
 .clip video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .clip-play{position:absolute;inset:0;display:grid;place-items:center;width:100%;border:0;padding:0;cursor:pointer;background:linear-gradient(180deg,rgba(13,27,76,0) 55%,rgba(13,27,76,.45))}
-.clip-play svg{width:72px;height:72px;padding:20px 18px 20px 24px;border-radius:50%;background:var(--navy);fill:#fff;box-shadow:0 8px 22px rgba(13,27,76,.4);border:2px solid #fff;transition:transform .2s ease}
+.clip-play svg{width:72px;height:72px;padding:20px;border-radius:50%;background:var(--navy);fill:#fff;box-shadow:0 8px 22px rgba(13,27,76,.4);border:2px solid #fff;transition:transform .2s ease}
 .clip-play:hover svg{transform:scale(1.08)}
 .clip.playing .clip-play{display:none}
 .clip figcaption{padding:16px 18px 18px;font-size:15px;line-height:1.45;color:var(--text)}
