@@ -1080,3 +1080,16 @@ main > .block.pp-sec{padding-bottom:0}
 @media(max-width:759px){.subnav a{min-height:42px!important}}
 @media(max-width:699px){.tiles.compact li:last-child:nth-child(odd){grid-column:1/-1}}
 .lic-contact{scroll-margin-top:90px}
+
+/* Licence: Practical Suite card */
+.suite{display:grid;gap:26px;padding:26px 22px;border:1.5px solid var(--line);border-radius:24px;background:#fff;box-shadow:var(--sh-flat)}
+.suite .eyebrow{margin:0 0 6px;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.suite h2{margin:0 0 14px}
+.suite-add{margin:14px 0 0;font-size:17px;color:var(--text)}
+.suite-add b{color:var(--navy);font-size:1.4rem}
+.suite-inc{margin:6px 0 0;color:var(--muted)}
+.ticklist{list-style:none;margin:0;padding:0;align-self:center}
+.ticklist li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-weight:600;color:var(--navy);line-height:1.3}
+.ticklist li:first-child{border-top:0}
+.ticklist li::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:#1f8a5b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/66% no-repeat}
+@media(min-width:860px){.suite{grid-template-columns:1fr 1fr;gap:40px;padding:36px 40px}}
