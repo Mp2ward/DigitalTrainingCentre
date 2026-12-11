@@ -315,8 +315,7 @@
   // The patient monitor from the platform, shown in a frame. Nothing is fetched from the platform until the
   // visitor presses Start (or picks a patient). The patients and screen styles are the platform's own names.
   function monitor() {
-    var PATIENTS = [['normal', 'Normal adult'], ['sepsis', 'Sepsis'], ['hypovolaemia', 'Blood loss (shock)'], ['anaphylaxis', 'Anaphylaxis'], ['asthma', 'Severe asthma'],
-      ['opioid', 'Opioid overdose'], ['stemi', 'Heart attack (anterior STEMI)'], ['af', 'Fast AF'], ['vf', 'VF arrest']];
+    var PATIENTS = [['normal', 'Normal adult'], ['sepsis', 'Sepsis'], ['stemi', 'Heart attack (anterior STEMI)'], ['vf', 'VF arrest']];
     var SKINS = [['classic', 'Classic'], ['tiles', 'Tiles'], ['touch', 'Touch'], ['rescue', 'Rescue'], ['s3', 'Navy'], ['clear', 'Clear']];
     // The platform only lets this website show the monitor in a frame.
     var home = /(^|\.)digitaltrainingcentre\.com$/.test(location.hostname);
