@@ -345,15 +345,11 @@
       PATIENTS.forEach(function (p) { h += '<button type="button" class="mn-btn" aria-pressed="' + (p[0] === patient ? 'true' : 'false') + '" data-p="' + p[0] + '">' + p[1] + '</button>'; });
       h += '</div><label class="mn-cap" for="' + sid + '">Screen style</label><select class="mn-sel" id="' + sid + '">';
       SKINS.forEach(function (s) { h += '<option value="' + s[0] + '">' + s[1] + '</option>'; });
-      h += '</select><div class="mn-acts">' + (canFull ? '<button type="button" class="mn-btn" data-full>Full screen</button>' : '') +
-        '<a class="mn-link" data-tab target="_blank" rel="noopener">Open in a new tab</a></div>' +
-        '<p class="mn-hint">' + (canFull ? 'Turn your phone sideways or use full screen.' : 'Turn your phone sideways.') + '</p>';
+      h += '</select>' + (canFull ? '<div class="mn-acts"><button type="button" class="mn-btn" data-full>Full screen</button></div>' : '');
       var sidePanel = d.createElement('div');
       sidePanel.className = 'mn-side'; sidePanel.innerHTML = h;
       box.appendChild(sidePanel);
       box.classList.add('on');
-      var tab = sidePanel.querySelector('[data-tab]');
-      tab.href = url();
 
       function fail() {
         msg.innerHTML = '<b>The monitor did not load in this page.</b><a class="btn small" target="_blank" rel="noopener" href="' + url() + '">Open in a new tab</a>';
@@ -379,7 +375,6 @@
         timer = setTimeout(function () { if (!ok) { fail(); } }, 8000);
       }
       function sync() {
-        tab.href = url();
         sidePanel.querySelectorAll('[data-p]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-p') === patient ? 'true' : 'false'); });
       }
       go.addEventListener('click', function () { run(); if (ifr) { ifr.focus(); } });
