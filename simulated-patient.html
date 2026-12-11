@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=12110900">
-<script src="assets/site.js?v=12110900"></script>
+<link rel="stylesheet" href="assets/site.css?v=12110930">
+<script src="assets/site.js?v=12110930"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -92,6 +92,35 @@
     <div class="stage duo">
       <div class="laptop" data-depth="mid"><div class="scr"><img src="assets/img/laptop-sim-controls.webp" srcset="assets/img/laptop-sim-controls-1000.webp 1000w, assets/img/laptop-sim-controls.webp 1600w" sizes="(max-width:760px) 92vw, (max-width:1200px) 60vw, 1200px" width="1600" height="1000" loading="lazy" alt="Instructor controls for a simulated patient, with observations and changes to apply"></div></div>
       <div class="phone-fig"><span class="dev-tag">Learner phone</span><div class="phone" data-depth="close"><img src="assets/img/phone-learner.webp" width="780" height="1647" loading="lazy" alt="The learner's phone: a large Push to talk button above a patient monitor showing heart rate, oxygen saturation, breathing rate and blood pressure, with buttons to take each observation"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block tf" aria-labelledby="sr-title">
+  <div class="wrap">
+    <h2 id="sr-title">A report for every learner</h2>
+    <p class="tf-lead">After the debrief, each run makes a simulated patient report as a PDF: the result, every assessment point, what was missed and what to improve, with a QR code to check it online.</p>
+    <div class="tf-stage">
+      <figure class="shot"><img src="assets/img/laptop-sim-debrief.webp" srcset="assets/img/laptop-sim-debrief-1000.webp 1000w, assets/img/laptop-sim-debrief.webp 1600w" sizes="(max-width:760px) 92vw, (max-width:1200px) 60vw, 1200px" width="1600" height="1000" loading="lazy" alt="Debrief screen with the suggested result and the assessment points"></figure>
+      <div class="tf-land" role="img" aria-label="A curved arrow from the debrief screen to a printed simulated patient report">
+        <svg class="tf-curve" viewBox="0 0 120 120" aria-hidden="true"><path d="M22 6C12 58 38 92 104 92"/><path d="M84 72l22 20-26 12"/></svg>
+        <div class="tf-paper sr-paper" aria-hidden="true">
+          <div class="sr-head"><div><small>Northbridge Training Ltd</small><b>Simulated patient report</b><small>Fictional patient · training record</small></div><span class="sr-qr"></span></div>
+          <dl class="sr-meta"><dt>Learner</dt><dd>Maya Okonkwo</dd><dt>Scenario</dt><dd>Fall with wrist injury (FREC 3)</dd><dt>Length</dt><dd>11 minutes</dd><dt>Points met</dt><dd>9 of 11</dd></dl>
+          <p class="sr-result">Result: Pass</p>
+          <p class="sr-h">Assessment points</p>
+          <ul class="sr-list">
+            <li><b>Asked how she fell (critical)</b><i>Met</i></li>
+            <li>Asked for a pain score<i>Met</i></li>
+            <li>Asked about medicines and allergies<i class="no">Not met</i></li>
+            <li><b>Checked circulation, sensation and movement (critical)</b><i>Met</i></li>
+            <li>Immobilised the wrist<i>Met</i></li>
+            <li>Asked about blood thinners<i class="no">Not met</i></li>
+          </ul>
+          <p class="sr-h">Areas to improve</p>
+          <ol class="sr-list sr-num"><li>Ask about allergies before giving pain relief.</li><li>Check for blood thinners after any fall.</li></ol>
+        </div>
+      </div>
     </div>
   </div>
 </section>

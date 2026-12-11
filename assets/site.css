@@ -1100,3 +1100,19 @@ main > .block.pp-sec{padding-bottom:0}
 @media(min-width:760px){.stage.duo .phone-fig{right:28px;bottom:20px}.stage.duo .phone-fig{align-items:center}.phone-fig .dev-tag{font-size:12.5px;padding:5px 12px;margin:0 0 10px}}
 .stage.duo:has(.phone-fig){padding-top:58px}
 @media(min-width:760px){.stage.duo:has(.phone-fig){padding-top:64px}}
+/* Simulator: the simulated patient report (PDF) coming out of the debrief screen */
+.sr-paper{color:#16203d}
+.sr-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.sr-head b{display:block;font-size:1.35em;line-height:1.15;margin:1px 0}
+.sr-head small{display:block;color:#56607a;font-size:.8em}
+.sr-head div small:first-child{text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.sr-qr{flex:none;width:3.6em;height:3.6em;background:conic-gradient(#16203d 25%,#fff 0 50%,#16203d 0 75%,#fff 0) 0 0/.6em .6em;outline:.3em solid #fff;box-shadow:0 0 0 calc(.3em + 1px) #16203d}
+.sr-meta{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;margin:8px 0}
+.sr-meta dt{color:#56607a;font-weight:600}.sr-meta dd{margin:0}
+.sr-result{margin:0 0 6px;padding:4px 8px;background:#1f5c3a;color:#fff;font-weight:700}
+.sr-h{margin:6px 0 2px;padding-bottom:2px;border-bottom:1px solid #9aa3bb;color:#2747a0;font-weight:700}
+.sr-list{list-style:none;margin:0;padding:0}
+.sr-list li{display:flex;justify-content:space-between;gap:8px;padding:1.5px 0}
+.sr-list i{font-style:normal;font-weight:700;color:#1f5c3a;white-space:nowrap}.sr-list i.no{color:#b04a33}
+.sr-num{list-style:decimal;padding-left:1.4em}.sr-num li{display:list-item}
+@media(max-width:899px){.tf-paper.sr-paper{aspect-ratio:auto}}
