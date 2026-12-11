@@ -144,13 +144,18 @@
     links.forEach(function (a, n) {
       a.addEventListener('click', function (e) {
         e.preventDefault(); show(ids[n]);
+        window.scrollTo(0, 0);   // each part starts at its heading, just under the buttons
         try { history.replaceState(null, '', '#' + ids[n]); } catch (err) { /* the address stays as it was */ }
       });
     });
-    window.addEventListener('hashchange', function () { var h = fromHash(); if (h) { show(h); jump.scrollIntoView({ block: 'center' }); } });
+    window.addEventListener('hashchange', function () { var h = fromHash(); if (h) { show(h); window.scrollTo(0, 0); setTimeout(function () { window.scrollTo(0, 0); }, 80); } });
     var first = fromHash();
     show(first || ids[0]);
-    if (first) { window.scrollTo(0, 0); }
+    if (first) {   // opened at #part: show it from its heading (the browser would jump past it)
+      window.scrollTo(0, 0);
+      setTimeout(function () { window.scrollTo(0, 0); }, 80);
+      window.addEventListener('load', function () { setTimeout(function () { window.scrollTo(0, 0); }, 80); });
+    }
   }
 
   // Licence page: choosing a band of instructors starts the enquiry form's message with it.
