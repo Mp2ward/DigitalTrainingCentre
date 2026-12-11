@@ -62,7 +62,12 @@
     });
     // The feature tabs stay in view under the top bar: tell the page how tall the top bar is.
     var bar = d.querySelector('.hdr');
-    function barH() { if (bar) { d.documentElement.style.setProperty('--hdr-h', bar.offsetHeight + 'px'); } }
+    var sub = d.querySelector('.subnav');
+    function barH() {
+      if (!bar) { return; }
+      d.documentElement.style.setProperty('--hdr-h', bar.offsetHeight + 'px');
+      d.documentElement.style.setProperty('--sub-b', (bar.offsetHeight + (sub ? sub.offsetHeight : 0)) + 'px');   // where a page's own bar (.jump-bar) sticks
+    }
     barH(); window.addEventListener('resize', barH);
     d.querySelectorAll('.flip').forEach(function (b) {
       b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });

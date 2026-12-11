@@ -1116,3 +1116,8 @@ main > .block.pp-sec{padding-bottom:0}
 .sr-list i{font-style:normal;font-weight:700;color:#1f5c3a;white-space:nowrap}.sr-list i.no{color:#b04a33}
 .sr-num{list-style:decimal;padding-left:1.4em}.sr-num li{display:list-item}
 @media(max-width:899px){.tf-paper.sr-paper{aspect-ratio:auto}}
+/* Simulator: the four section buttons stay in view under the feature tabs */
+.jump-bar{position:sticky;top:var(--sub-b,120px);z-index:18;padding:12px 0;background:#edf0f8;border-bottom:1px solid var(--line)}
+.jump-bar .jump{margin-top:0}
+.jump-bar + .head{padding-top:28px}
+@media(min-width:760px){.jump-bar .jump{grid-template-columns:repeat(4,minmax(0,1fr))}}
