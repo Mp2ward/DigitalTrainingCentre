@@ -171,10 +171,9 @@
       box.querySelector('[data-users]').textContent = n === Number(r.max) ? n + '+' : n;
       box.querySelector('[data-total]').textContent = gbp(m);
       box.querySelector('[data-each]').textContent = gbp(e) + ' per user';
-      box.querySelector('[data-year]').textContent = gbp(m * 12) + ' a year, including VAT';
       var tier = n >= 11 ? '11' : n >= 6 ? '6' : n >= 2 ? '2' : '1';
       box.querySelectorAll('[data-tier]').forEach(function (li) { li.classList.toggle('on', li.getAttribute('data-tier') === tier); });
-      r.setAttribute('aria-valuetext', n + (n === 1 ? ' user' : ' users') + ', ' + gbp(m) + ' a month');
+      r.setAttribute('aria-valuetext', n + (n === 1 ? ' user' : ' users') + ', ' + gbp(m) + ' per month');
       r.style.setProperty('--fill', ((n - 1) / (Number(r.max) - 1) * 100) + '%');
     }
     r.addEventListener('input', set);
