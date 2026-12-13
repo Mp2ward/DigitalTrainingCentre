@@ -853,9 +853,9 @@ main > .block.ap-photos{background:none;padding-top:0;padding-bottom:20px}
 .lic-vol{border:1.5px solid #c5cbdc;border-radius:22px;padding:24px 22px 20px;background:#fff;box-shadow:var(--sh-flat)}
 .lic-vol h2{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;letter-spacing:-.03em}
 .lic-vol p{margin:8px 0 14px}
-.lic-bands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lic-bands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .lic-vol .fine{margin:14px 0 0}
-@media(min-width:900px){.lic-vol{padding:28px 30px 24px}.lic-bands{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:900px){.lic-vol{padding:28px 30px 24px}.lic-bands{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 /* Licence page: a photo beside the heading. */
 .lic-hero{display:grid;gap:26px;align-items:center}
