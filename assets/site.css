@@ -1139,3 +1139,8 @@ main > .block.pp-sec{padding-bottom:0}
 .suite-tiers li{display:flex;justify-content:space-between;gap:10px;padding:7px 6px;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--text)}
 .suite-tiers li b{color:var(--navy)}
 .suite-tiers li.on{background:#edf0f8;font-weight:700}
+.suite-setup{margin:14px 0 0;font-size:16px;color:var(--text)}
+.suite-setup b{color:var(--navy)}
+.suite-rec{margin:12px 0 0;padding:12px 14px;border-left:4px solid var(--navy);background:#edf0f8;font-size:15px;line-height:1.5;color:var(--text)}
+.suite-calc-total b{font-size:1.4rem}
+.suite-calc-total{margin-bottom:10px}

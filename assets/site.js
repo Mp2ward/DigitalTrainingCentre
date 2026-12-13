@@ -161,19 +161,19 @@
 
   // Licence page: the Practical Suite price for a number of users (per user per month, including VAT).
   function suiteCalc() {
-    var box = d.querySelector('[data-suite-calc]');
-    if (!box) { return; }
+    d.querySelectorAll('[data-suite-calc]').forEach(one);
+  }
+  function one(box) {
     var r = box.querySelector('input[type=range]');
     function each(n) { return n >= 11 ? 7.5 : n >= 6 ? 12.5 : n >= 2 ? 15 : 25; }
     function gbp(v) { return '£' + v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
     function set() {
-      var n = Number(r.value) || 1, e = each(n), m = n * e;
+      var n = Number(r.value) || 1, e = each(n);
       box.querySelector('[data-users]').textContent = n === Number(r.max) ? n + '+' : n;
-      box.querySelector('[data-total]').textContent = gbp(m);
-      box.querySelector('[data-each]').textContent = gbp(e) + ' per user';
+      box.querySelector('[data-each]').textContent = gbp(e);
       var tier = n >= 11 ? '11' : n >= 6 ? '6' : n >= 2 ? '2' : '1';
       box.querySelectorAll('[data-tier]').forEach(function (li) { li.classList.toggle('on', li.getAttribute('data-tier') === tier); });
-      r.setAttribute('aria-valuetext', n + (n === 1 ? ' user' : ' users') + ', ' + gbp(m) + ' per month');
+      r.setAttribute('aria-valuetext', n + (n === 1 ? ' user' : ' users') + ', ' + gbp(e) + ' per user per month');
       r.style.setProperty('--fill', ((n - 1) / (Number(r.max) - 1) * 100) + '%');
     }
     r.addEventListener('input', set);
